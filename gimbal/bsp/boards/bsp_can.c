@@ -1,0 +1,35 @@
+#include "bsp_can.h"
+#include "main.h"
+#include "gimbal_can_debug.h"
+
+
+extern CAN_HandleTypeDef hcan1;
+extern CAN_HandleTypeDef hcan2;
+
+void can_filter_init(void)
+{
+
+    CAN_FilterTypeDef can_filter_st = {0};
+    can_filter_st.SlaveStartFilterBank = 14;
+    can_filter_st.FilterActivation = ENABLE;
+    can_filter_st.FilterMode = CAN_FILTERMODE_IDMASK;
+    can_filter_st.FilterScale = CAN_FILTERSCALE_32BIT;
+    can_filter_st.FilterIdHigh = 0x0000;
+    can_filter_st.FilterIdLow = 0x0000;
+    can_filter_st.FilterMaskIdHigh = 0x0000;
+    can_filter_st.FilterMaskIdLow = 0x0000;
+    can_filter_st.FilterBank = 0;  /* 筛选器编号，范围 0-27，数据手册上说0-27是CAN1/CAN2共享，但是实测发现并不是这样，CAN1是0-13，CAN2是14-27 */
+    can_filter_st.FilterFIFOAssignment = CAN_RX_FIFO1;
+    HAL_StatusTypeDef filter_status = HAL_CAN_ConfigFilter(&hcan1, &can_filter_st);
+    HAL_StatusTypeDef start_status = HAL_CAN_Start(&hcan1);
+    HAL_StatusTypeDef notify_status = HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO1_MSG_PENDING);
+    GimbalDebugCanInit(&hcan1, filter_status, start_status, notify_status);
+
+    can_filter_st.FilterFIFOAssignment = CAN_RX_FIFO0;
+    can_filter_st.FilterBank = 14;
+    filter_status = HAL_CAN_ConfigFilter(&hcan2, &can_filter_st);
+    start_status = HAL_CAN_Start(&hcan2);
+    notify_status = HAL_CAN_ActivateNotification(&hcan2, CAN_IT_RX_FIFO0_MSG_PENDING);
+    GimbalDebugCanInit(&hcan2, filter_status, start_status, notify_status);
+
+}

@@ -1,0 +1,160 @@
+/**
+ * @file Referee_Protocol.c
+ * @brief RM裁判系统通信通信协议 v1.6.1
+ * @attention
+ * @hardware
+ * @version 1.6.1-alpha
+ * @date 2024-03-23
+ * @author he
+ * @copyright Copyright (c) LNPU TCN
+ *
+ */
+#include "Referee_Protocol.h"
+#include <stdint.h>
+#include <stddef.h>
+
+const uint8_t CRC8_INIT = 0xFF;
+const uint8_t CRC8_TAB[256] = {
+	0x00, 0x5E, 0xBC, 0xE2, 0x61, 0x3F, 0xDD, 0x83, 0xC2, 0x9C, 0x7E, 0x20, 0xA3, 0xFD, 0x1F, 0x41,
+	0x9D, 0xC3, 0x21, 0x7F, 0xFC, 0xA2, 0x40, 0x1E, 0x5F, 0x01, 0xE3, 0xBD, 0x3E, 0x60, 0x82, 0xDC,
+	0x23, 0x7D, 0x9F, 0xC1, 0x42, 0x1C, 0xFE, 0xA0, 0xE1, 0xBF, 0x5D, 0x03, 0x80, 0xDE, 0x3C, 0x62,
+	0xBE, 0xE0, 0x02, 0x5C, 0xDF, 0x81, 0x63, 0x3D, 0x7C, 0x22, 0xC0, 0x9E, 0x1D, 0x43, 0xA1, 0xFF,
+	0x46, 0x18, 0xFA, 0xA4, 0x27, 0x79, 0x9B, 0xC5, 0x84, 0xDA, 0x38, 0x66, 0xE5, 0xBB, 0x59, 0x07,
+	0xDB, 0x85, 0x67, 0x39, 0xBA, 0xE4, 0x06, 0x58, 0x19, 0x47, 0xA5, 0xFB, 0x78, 0x26, 0xC4, 0x9A,
+	0x65, 0x3B, 0xD9, 0x87, 0x04, 0x5A, 0xB8, 0xE6, 0xA7, 0xF9, 0x1B, 0x45, 0xC6, 0x98, 0x7A, 0x24,
+	0xF8, 0xA6, 0x44, 0x1A, 0x99, 0xC7, 0x25, 0x7B, 0x3A, 0x64, 0x86, 0xD8, 0x5B, 0x05, 0xE7, 0xB9,
+	0x8C, 0xD2, 0x30, 0x6E, 0xED, 0xB3, 0x51, 0x0F, 0x4E, 0x10, 0xF2, 0xAC, 0x2F, 0x71, 0x93, 0xCD,
+	0x11, 0x4F, 0xAD, 0xF3, 0x70, 0x2E, 0xCC, 0x92, 0xD3, 0x8D, 0x6F, 0x31, 0xB2, 0xEC, 0x0E, 0x50,
+	0xAF, 0xF1, 0x13, 0x4D, 0xCE, 0x90, 0x72, 0x2C, 0x6D, 0x33, 0xD1, 0x8F, 0x0C, 0x52, 0xB0, 0xEE,
+	0x32, 0x6C, 0x8E, 0xD0, 0x53, 0x0D, 0xEF, 0xB1, 0xF0, 0xAE, 0x4C, 0x12, 0x91, 0xCF, 0x2D, 0x73,
+	0xCA, 0x94, 0x76, 0x28, 0xAB, 0xF5, 0x17, 0x49, 0x08, 0x56, 0xB4, 0xEA, 0x69, 0x37, 0xD5, 0x8B,
+	0x57, 0x09, 0xEB, 0xB5, 0x36, 0x68, 0x8A, 0xD4, 0x95, 0xCB, 0x29, 0x77, 0xF4, 0xAA, 0x48, 0x16,
+	0xE9, 0xB7, 0x55, 0x0B, 0x88, 0xD6, 0x34, 0x6A, 0x2B, 0x75, 0x97, 0xC9, 0x4A, 0x14, 0xF6, 0xA8,
+	0x74, 0x2A, 0xC8, 0x96, 0x15, 0x4B, 0xA9, 0xF7, 0xB6, 0xE8, 0x0A, 0x54, 0xD7, 0x89, 0x6B, 0x35};
+
+/**
+ * @brief CRC8 校验
+ * @param Data 数据指针 (uint8_t*)
+ * @param Length 数据长度
+ * @return uint8_t CRC8 校验值
+ */
+uint8_t Get_CRC8(uint8_t *Data, uint32_t Length) {
+	uint8_t ucCRC8 = CRC8_INIT;
+	while (Length--) ucCRC8 = CRC8_TAB[ucCRC8 ^ (*Data++)];
+	return (ucCRC8);
+}
+
+/**
+ * @brief CRC16 校验
+ * @param Data 数据指针
+ * @param Length 数据长度
+ * @return uint16_t CRC16 校验值
+ */
+uint16_t Get_CRC16(uint8_t *Data, uint32_t Length) {
+    uint16_t crc = 0xFFFF;
+    uint32_t i;
+    
+    for (i = 0; i < Length; i++) {
+        crc = (crc >> 8) ^ CRC16_TAB[(crc ^ Data[i]) & 0xFF];
+    }
+    
+    return crc;
+}
+
+/**
+ * @brief 校验帧头数据
+ * @param header 帧头指针
+ * @return uint8_t 是否通过校验
+ * @retval 0 校验失败
+ * @retval 1 校验通过
+ */
+uint8_t Ref_CheckCRC_Header(Ref_Header_t *header) {
+    uint8_t crc_calc;
+    
+    crc_calc = Get_CRC8(&header->SOF, sizeof(Ref_Header_t) - 1);
+    
+    if (crc_calc == header->CRC8) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+/**
+ * @brief 校验整包数据
+ * @param frame 帧指针
+ * @return uint8_t 是否通过校验
+ * @retval 0 校验失败
+ * @retval 1 校验通过
+ */
+uint8_t Ref_CheckCRC_Frame(Ref_t *frame) {
+    uint16_t crc_calc;
+    uint16_t crc_recv;
+    uint16_t calc_len;
+    
+    calc_len = sizeof(Ref_Header_t) + 2 + frame->Header.DataLen;
+    crc_calc = Get_CRC16(&frame->Header.SOF, calc_len);
+    crc_recv = *(uint16_t *)(frame->Data + frame->Header.DataLen);
+    
+    if (crc_calc == crc_recv) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+/**
+ * @brief 计算帧头CRC校验
+ * @param header 帧头指针
+ */
+void Ref_CalcCRC_Header(Ref_Header_t *header) {
+    header->CRC8 = Get_CRC8(&header->SOF, sizeof(Ref_Header_t) - 1);
+}
+
+/**
+ * @brief 计算整帧CRC校验
+ * @param SOF 帧头 SOF 指针
+ * @param Data_Len Data 的长度（不包括 frame_tail）
+ * @param CRC16 CRC 校验指针
+ */
+void Ref_CalcCRC_Frame(uint8_t *SOF, uint16_t Data_Len, uint16_t *CRC16) {
+    *CRC16 = Get_CRC16(SOF, sizeof(Ref_Header_t) + 2 + Data_Len);
+}
+
+/**
+ * @brief 由机器人ID得到客户端ID
+ * @param RobotID 机器人ID
+ * @return uint16_t 客户端 ID
+ */
+uint16_t Ref_GetClientFromRobot(uint8_t RobotID) {
+    switch (RobotID) {
+        case Ref_RobotID_R_Hero:
+            return Ref_ClientID_R_Hero;
+        case Ref_RobotID_R_Engineer:
+            return Ref_ClientID_R_Engineer;
+        case Ref_RobotID_R_Infantry1:
+            return Ref_ClientID_R_Infantry1;
+        case Ref_RobotID_R_Infantry2:
+            return Ref_ClientID_R_Infantry2;
+        case Ref_RobotID_R_Infantry3:
+            return Ref_ClientID_R_Infantry3;
+        case Ref_RobotID_R_Drone:
+            return Ref_ClientID_R_Drone;
+        case Ref_RobotID_B_Hero:
+            return Ref_ClientID_B_Hero;
+        case Ref_RobotID_B_Engineer:
+            return Ref_ClientID_B_Engineer;
+        case Ref_RobotID_B_Infantry1:
+            return Ref_ClientID_B_Infantry1;
+        case Ref_RobotID_B_Infantry2:
+            return Ref_ClientID_B_Infantry2;
+        case Ref_RobotID_B_Infantry3:
+            return Ref_ClientID_B_Infantry3;
+        case Ref_RobotID_B_Drone:
+            return Ref_ClientID_B_Drone;
+        default:
+            return 0;
+    }
+}
+
+/*********************************END OF FILE*********************************/

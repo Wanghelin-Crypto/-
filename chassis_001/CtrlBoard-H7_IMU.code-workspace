@@ -1,0 +1,55 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "files.associations": {
+            "fdcan.h": "c",
+            "chassisr_task.h": "c",
+            "dr16_task.h": "c",
+            "stdlib.h": "c",
+            "vmc_calc.h": "c",
+            "voltage_task.h": "c",
+            "bsp_buzzer.h": "c",
+            "bmi088driver.h": "c",
+            "mahony_filter.h": "c",
+            "cmsis_os.h": "c",
+            "string.h": "c",
+            "main.h": "c",
+            "debug_task.h": "c",
+            "chassisl_task.h": "c",
+            "ins_task.h": "c",
+            "dm4310_drv.h": "c",
+            "can_bsp.h": "c",
+            "arm_math.h": "c",
+            "adc.h": "c",
+            "rm3508_drv.h": "c",
+            "pid.h": "c",
+            "spi.h": "c",
+            "task.h": "c",
+            "ps2_task.h": "c",
+            "controller.h": "c",
+            "stm32h7xx_it.h": "c",
+            "observe_task.h": "c",
+            "interaction_task.h": "c",
+            "quaternionekf.h": "c",
+            "stdint.h": "c",
+            "dma.h": "c",
+            "dm8009_drv.h": "c",
+            "bsp_pwm.h": "c",
+            "kalman_filter.h": "c",
+            "user_lib.h": "c",
+            "tim.h": "c",
+            "bsp_dwt.h": "c",
+            "usart.h": "c",
+            "freertos.h": "c",
+            "gpio.h": "c",
+            "bmi088middleware.h": "c",
+            "bmi088reg.h": "c",
+            "math.h": "c"
+        }
+    },
+    "extensions": {}
+}

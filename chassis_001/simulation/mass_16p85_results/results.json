@@ -1,0 +1,195 @@
+{
+  "engine": "Python NumPy/SciPy CARE; MATLAB not installed",
+  "mass_kg": 16.85,
+  "old_model_mass_kg": 13.0,
+  "body_inertia_kg_m2": 0.1995320833333333,
+  "per_leg_gravity_n": 82.56500000000001,
+  "Q_diagonal": [
+    17.0,
+    1.0,
+    70.0,
+    1.0,
+    7000.0,
+    20.0
+  ],
+  "R_diagonal": [
+    45.0,
+    2.0
+  ],
+  "fit_range_m": [
+    0.1,
+    0.46
+  ],
+  "fit_points": 37,
+  "validation_points": 721,
+  "sample_period_s": 0.003,
+  "baseline_max_coefficient_difference": 4.998195501926261e-07,
+  "nominal_length_m": 0.19,
+  "nominal_direct_K": [
+    [
+      -13.668607324059664,
+      -0.7831871714282108,
+      -0.8262651333389157,
+      -1.3030240862535911,
+      12.901426265877793,
+      1.5113581048511966
+    ],
+    [
+      35.6746768606449,
+      2.451264271991076,
+      4.431583623508243,
+      6.709624982375379,
+      38.782340608445985,
+      2.39331620407341
+    ]
+  ],
+  "nominal_firmware_K": [
+    [
+      -13.653327941894531,
+      -0.7845039963722229,
+      -0.8223060369491577,
+      -1.2972335815429688,
+      12.867212295532227,
+      1.5071426630020142
+    ],
+    [
+      35.476104736328125,
+      2.4417147636413574,
+      4.420271873474121,
+      6.692735195159912,
+      38.5643310546875,
+      2.375039577484131
+    ]
+  ],
+  "coefficients": [
+    [
+      -163.500008,
+      226.147809,
+      -122.133592,
+      2.509563
+    ],
+    [
+      2.241613,
+      0.327785,
+      -5.66767,
+      0.265145
+    ],
+    [
+      -23.831658,
+      28.261106,
+      -11.737715,
+      0.551095
+    ],
+    [
+      -35.167483,
+      41.891349,
+      -17.722055,
+      0.798893
+    ],
+    [
+      71.982526,
+      -25.278502,
+      -31.423214,
+      19.256449
+    ],
+    [
+      11.649567,
+      -7.717518,
+      -1.182328,
+      1.930483
+    ],
+    [
+      841.509921,
+      -810.013698,
+      207.977265,
+      19.430003
+    ],
+    [
+      52.997743,
+      -58.571124,
+      19.858536,
+      0.419499
+    ],
+    [
+      17.218915,
+      2.454276,
+      -16.496962,
+      7.347991
+    ],
+    [
+      26.181597,
+      2.741972,
+      -24.168802,
+      11.006243
+    ],
+    [
+      1388.180907,
+      -1668.052217,
+      708.022479,
+      -45.264778
+    ],
+    [
+      130.413052,
+      -161.837539,
+      71.969722,
+      -6.351375
+    ]
+  ],
+  "validation": {
+    "max_absolute_gain_error": 0.8557589469698428,
+    "max_relative_gain_error": 0.02350290902437793,
+    "worst_continuous_real_part": -0.6890698019575986,
+    "worst_discrete_radius": 0.9979357246151371,
+    "worst_observer_real_part": -0.27329820363781543,
+    "worst_observer_discrete_radius": 0.9991804134236592
+  },
+  "linear_trials": [
+    {
+      "length_m": 0.19,
+      "controller": "Previous M1=13 coefficients",
+      "final_state_norm": 1.4476630703338536e-05,
+      "peak_wheel_torque_nm": 0.24373460198722915,
+      "peak_virtual_hip_torque_nm": 2.984974771282958
+    },
+    {
+      "length_m": 0.19,
+      "controller": "Updated coefficients",
+      "final_state_norm": 0.00016454705649077345,
+      "peak_wheel_torque_nm": 0.282182259840515,
+      "peak_virtual_hip_torque_nm": 3.2920790392301127
+    },
+    {
+      "length_m": 0.34,
+      "controller": "Previous M1=13 coefficients",
+      "final_state_norm": 2.1638591188584396e-05,
+      "peak_wheel_torque_nm": 0.6205847881547436,
+      "peak_virtual_hip_torque_nm": 3.1667414203279836
+    },
+    {
+      "length_m": 0.34,
+      "controller": "Updated coefficients",
+      "final_state_norm": 0.0003204999081180656,
+      "peak_wheel_torque_nm": 0.7367087294932925,
+      "peak_virtual_hip_torque_nm": 3.599318718833381
+    },
+    {
+      "length_m": 0.46,
+      "controller": "Previous M1=13 coefficients",
+      "final_state_norm": 2.8211379672896744e-05,
+      "peak_wheel_torque_nm": 0.7927497130238337,
+      "peak_virtual_hip_torque_nm": 3.538421535360512
+    },
+    {
+      "length_m": 0.46,
+      "controller": "Updated coefficients",
+      "final_state_norm": 0.0004169700359599371,
+      "peak_wheel_torque_nm": 0.936245202251437,
+      "peak_virtual_hip_torque_nm": 3.5646766437833897
+    }
+  ],
+  "limitations": [
+    "Upright, fixed-length linear model; not a ground-contact or self-righting simulation.",
+    "Preserves original single-leg model mass convention; no new geometry/COM measurements.",
+    "Observer sensitivity check assumes existing encoder coordinate signs and omits filters, saturation, task timing and state transitions."
+  ]
+}
