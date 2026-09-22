@@ -832,10 +832,10 @@ ARM Macro Assembler    Page 13
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4.fp.sp --apcs=
 interwork --depend=04_f407_bmi088+m6020\startup_stm32f407xx.d -o04_f407_bmi088+
 m6020\startup_stm32f407xx.o -I../Inc -I../Drivers/CMSIS/Include -I.\RTE\_04_F40
-7_BMI088_M6020 -ID:\xinpian\ARM\CMSIS\6.2.0\CMSIS\Core\Include --predefine="__M
-ICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 543" --predefine="STM32F407
-xx SETA 1" --predefine="_RTE_ SETA 1" --list=startup_stm32f407xx.lst startup_st
-m32f407xx.s
+7_BMI088_M6020 -IE:\STM32\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include --predefi
+ne="__MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 542" --predefine="ST
+M32F407xx SETA 1" --predefine="_RTE_ SETA 1" --list=startup_stm32f407xx.lst sta
+rtup_stm32f407xx.s
 
 
 

@@ -9,7 +9,7 @@
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Include/core_cm4.h
-04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Include/cmsis_version.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -17,7 +17,7 @@
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
@@ -42,14 +42,14 @@
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
-04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdbool.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/control_config.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../components/controller/pid.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/struct_typedef.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/remote_control.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../bsp/boards/bsp_rc.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ..\shoot\shoot.h
-04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\keil\core\ARM\ARMCC\Bin\..\include\math.h
+04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\STM32\ARM\ARMCC\Bin\..\include\math.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../components/algorithm/user_lib.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../components/algorithm/attribute_typedef.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
@@ -68,7 +68,7 @@
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../components/algorithm/Include/arm_math.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../Drivers/CMSIS/Include/core_cm4.h
-04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ..\shoot\shoot_task.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/control_port.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/control_bridge.h
@@ -76,4 +76,4 @@
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/CAN_receive.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/AutoGimbal.h
 04_f407_bmi088+m6020\shoot_fric_trigger.o: ../application/gimbal_behaviour.h
-04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
+04_f407_bmi088+m6020\shoot_fric_trigger.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdio.h

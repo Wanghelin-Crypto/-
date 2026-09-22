@@ -1,12 +1,12 @@
 04_f407_bmi088+m6020\control_port.o: ..\application\control_port.c
 04_f407_bmi088+m6020\control_port.o: ..\application\control_port.h
 04_f407_bmi088+m6020\control_port.o: ..\application\control_bridge.h
-04_f407_bmi088+m6020\control_port.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\control_port.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\control_port.o: ..\application\control_config.h
 04_f407_bmi088+m6020\control_port.o: ..\application\remote_control.h
 04_f407_bmi088+m6020\control_port.o: ..\application\struct_typedef.h
 04_f407_bmi088+m6020\control_port.o: ../bsp/boards/bsp_rc.h
-04_f407_bmi088+m6020\control_port.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+04_f407_bmi088+m6020\control_port.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdbool.h
 04_f407_bmi088+m6020\control_port.o: ../Inc/can.h
 04_f407_bmi088+m6020\control_port.o: ../Inc/main.h
 04_f407_bmi088+m6020\control_port.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
@@ -23,7 +23,7 @@
 04_f407_bmi088+m6020\control_port.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 04_f407_bmi088+m6020\control_port.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\control_port.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-04_f407_bmi088+m6020\control_port.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\control_port.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 04_f407_bmi088+m6020\control_port.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 04_f407_bmi088+m6020\control_port.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 04_f407_bmi088+m6020\control_port.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
@@ -52,7 +52,7 @@
 04_f407_bmi088+m6020\control_port.o: ../components/devices/motor.h
 04_f407_bmi088+m6020\control_port.o: ..\application\gimbal_can_debug.h
 04_f407_bmi088+m6020\control_port.o: ..\application\gimbal_behaviour.h
-04_f407_bmi088+m6020\control_port.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
+04_f407_bmi088+m6020\control_port.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdio.h
 04_f407_bmi088+m6020\control_port.o: ../components/controller/pid.h
 04_f407_bmi088+m6020\control_port.o: ../components/algorithm/user_lib.h
 04_f407_bmi088+m6020\control_port.o: ../components/algorithm/attribute_typedef.h
@@ -71,4 +71,5 @@
 04_f407_bmi088+m6020\control_port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 04_f407_bmi088+m6020\control_port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
 04_f407_bmi088+m6020\control_port.o: ../Inc/usart.h
-04_f407_bmi088+m6020\control_port.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\control_port.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\control_port.o: E:\STM32\ARM\ARMCC\Bin\..\include\math.h

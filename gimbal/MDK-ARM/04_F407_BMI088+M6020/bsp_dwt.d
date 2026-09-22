@@ -1,6 +1,6 @@
 04_f407_bmi088+m6020\bsp_dwt.o: ..\bsp\boards\bsp_dwt.c
 04_f407_bmi088+m6020\bsp_dwt.o: ..\bsp\boards\bsp_dwt.h
-04_f407_bmi088+m6020\bsp_dwt.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\bsp_dwt.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Inc/main.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Inc/stm32f4xx_hal_conf.h
@@ -16,7 +16,7 @@
 04_f407_bmi088+m6020\bsp_dwt.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-04_f407_bmi088+m6020\bsp_dwt.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\bsp_dwt.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 04_f407_bmi088+m6020\bsp_dwt.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h

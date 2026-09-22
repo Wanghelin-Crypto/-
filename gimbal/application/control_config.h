@@ -35,10 +35,16 @@
 #define CONTROL_HEAT_BENCH      2
 /* H7 sends 0x500 but has no referee freshness flag. See release notes. */
 #define CONTROL_HEAT_POLICY     CONTROL_HEAT_H7_PROXY
+/* Allow firing on a bench when H7/referee heat frames are not connected.
+ * A fresh H7 0x500 or referee heat frame still overrides these defaults. */
+#ifndef CONTROL_HEAT_ALLOW_MISSING
+#define CONTROL_HEAT_ALLOW_MISSING 1
+#endif
 #define CONTROL_HEAT_TIMEOUT_MS 500U
 #define CONTROL_HEAT_MARGIN     20.0f
 #define CONTROL_HEAT_PER_SHOT   10.0f
-#define CONTROL_FEEDER_ESC_ID    2
+/* CAN1 logs consistently show the feeder feedback at 0x204. */
+#define CONTROL_FEEDER_ESC_ID    4
 #define CONTROL_FRIC_RIGHT_ID   1
 #define CONTROL_FRIC_LEFT_ID    3
 /* Set measured pockets before feeding; zero keeps friction testing available. */

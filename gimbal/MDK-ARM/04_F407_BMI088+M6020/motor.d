@@ -8,7 +8,7 @@
 04_f407_bmi088+m6020\motor.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/CMSIS/Include/core_cm4.h
-04_f407_bmi088+m6020\motor.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\motor.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/CMSIS/Include/cmsis_version.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -16,7 +16,7 @@
 04_f407_bmi088+m6020\motor.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-04_f407_bmi088+m6020\motor.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\motor.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
@@ -41,7 +41,7 @@
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h
 04_f407_bmi088+m6020\motor.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
-04_f407_bmi088+m6020\motor.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+04_f407_bmi088+m6020\motor.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdbool.h
 04_f407_bmi088+m6020\motor.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
 04_f407_bmi088+m6020\motor.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
 04_f407_bmi088+m6020\motor.o: ../Inc/FreeRTOSConfig.h

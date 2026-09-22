@@ -8,7 +8,7 @@
 04_f407_bmi088+m6020\controller.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/CMSIS/Include/core_cm4.h
-04_f407_bmi088+m6020\controller.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\controller.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/CMSIS/Include/cmsis_version.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -16,7 +16,7 @@
 04_f407_bmi088+m6020\controller.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-04_f407_bmi088+m6020\controller.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\controller.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
@@ -41,8 +41,8 @@
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h
 04_f407_bmi088+m6020\controller.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
-04_f407_bmi088+m6020\controller.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
-04_f407_bmi088+m6020\controller.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdlib.h
+04_f407_bmi088+m6020\controller.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\controller.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdlib.h
 04_f407_bmi088+m6020\controller.o: ../components/algorithm/user_lib.h
 04_f407_bmi088+m6020\controller.o: ../components/algorithm/attribute_typedef.h
 04_f407_bmi088+m6020\controller.o: ../application/struct_typedef.h
@@ -60,5 +60,5 @@
 04_f407_bmi088+m6020\controller.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h
 04_f407_bmi088+m6020\controller.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 04_f407_bmi088+m6020\controller.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
-04_f407_bmi088+m6020\controller.o: E:\keil\core\ARM\ARMCC\Bin\..\include\math.h
+04_f407_bmi088+m6020\controller.o: E:\STM32\ARM\ARMCC\Bin\..\include\math.h
 04_f407_bmi088+m6020\controller.o: ../bsp/boards/bsp_dwt.h

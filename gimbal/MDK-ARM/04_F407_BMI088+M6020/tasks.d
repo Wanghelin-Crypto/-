@@ -1,9 +1,9 @@
 04_f407_bmi088+m6020\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/tasks.c
-04_f407_bmi088+m6020\tasks.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdlib.h
-04_f407_bmi088+m6020\tasks.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\tasks.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdlib.h
+04_f407_bmi088+m6020\tasks.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
 04_f407_bmi088+m6020\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-04_f407_bmi088+m6020\tasks.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
-04_f407_bmi088+m6020\tasks.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\tasks.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\tasks.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\tasks.o: ../Inc/FreeRTOSConfig.h
 04_f407_bmi088+m6020\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 04_f407_bmi088+m6020\tasks.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h

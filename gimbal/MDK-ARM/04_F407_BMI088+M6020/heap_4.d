@@ -1,8 +1,8 @@
 04_f407_bmi088+m6020\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c
-04_f407_bmi088+m6020\heap_4.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdlib.h
+04_f407_bmi088+m6020\heap_4.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdlib.h
 04_f407_bmi088+m6020\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-04_f407_bmi088+m6020\heap_4.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
-04_f407_bmi088+m6020\heap_4.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\heap_4.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\heap_4.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\heap_4.o: ../Inc/FreeRTOSConfig.h
 04_f407_bmi088+m6020\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 04_f407_bmi088+m6020\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h

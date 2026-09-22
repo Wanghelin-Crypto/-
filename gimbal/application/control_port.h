@@ -7,6 +7,20 @@ typedef struct {
     uint16_t limit, heat, cooling, speed_cms;
     uint32_t received_ms, count;
 } ControlChassisHeat;
+typedef enum {
+    CONTROL_HEAT_SOURCE_NONE = 0,
+    CONTROL_HEAT_SOURCE_REFEREE = 1,
+    CONTROL_HEAT_SOURCE_H7 = 2,
+    CONTROL_HEAT_SOURCE_FALLBACK = 3
+} ControlHeatSource;
+typedef struct {
+    uint16_t heat, limit, cooling;
+    uint16_t referee_heat, referee_limit, referee_cooling;
+    uint16_t h7_heat, h7_limit, h7_cooling;
+    uint32_t referee_status_age, referee_heat_age, h7_age, h7_count;
+    uint8_t source, power, referee_power, referee_status_seen, referee_heat_seen;
+    uint8_t h7_seen, valid;
+} ControlHeatDiagnostics;
 typedef struct {
     float right_current, left_current, feeder_current;
     float right_speed, left_speed;
@@ -38,6 +52,8 @@ extern volatile uint8_t control_gimbal_ready;
 extern volatile uint32_t control_imu_gyro_ms, control_imu_accel_ms;
 extern volatile uint8_t control_imu_seen;
 extern ControlChassisHeat control_chassis_heat;
+extern volatile ControlHeatDiagnostics control_heat_diagnostics;
+extern volatile int32_t control_feeder_command;
 void ControlPortInit(void);
 void ControlPortPoll(void);
 void ControlPortSend(void);

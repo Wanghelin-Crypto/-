@@ -1,7 +1,7 @@
 04_f407_bmi088+m6020\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/port.c
 04_f407_bmi088+m6020\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-04_f407_bmi088+m6020\port.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
-04_f407_bmi088+m6020\port.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\port.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\port.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\port.o: ../Inc/FreeRTOSConfig.h
 04_f407_bmi088+m6020\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 04_f407_bmi088+m6020\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h

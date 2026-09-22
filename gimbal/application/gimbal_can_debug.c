@@ -4,6 +4,7 @@
 #include "CAN_receive.h"
 #include "gimbal_behaviour.h"
 #include "control_port.h"
+#include "shoot_fric_trigger.h"
 #include "usart.h"
 #include <stdio.h>
 #include <string.h>
@@ -12,7 +13,7 @@ typedef struct {
     uint32_t rx, rx_failed, rx_ms, rx_id, rx_ide, rx_dlc;
     uint32_t queued, tx_failed, tx_id, tx_status;
     uint32_t filter_status, start_status, notify_status;
-    uint8_t data[8];
+    uint8_t data[8], tx_data[8];
 } CanDebugBus;
 
 typedef struct {
@@ -121,6 +122,7 @@ void GimbalDebugTx(CAN_HandleTypeDef *can, uint32_t id, HAL_StatusTypeDef status
     if (bus < 0) return;
     buses[bus].tx_id = id;
     buses[bus].tx_status = status;
+    for (unsigned i = 0; i < 8; ++i) buses[bus].tx_data[i] = data[i];
     if (status == HAL_OK) buses[bus].queued++;
     else buses[bus].tx_failed++;
     int motor = MotorIndex(bus, id, 0);
@@ -148,19 +150,25 @@ void GimbalDebugLoop(void)
 
 void GimbalDebugBoot(void)
 {
-    uint32_t tq = 1U + (hcan1.Init.TimeSeg1 >> 16) + 1U + (hcan1.Init.TimeSeg2 >> 20) + 1U;
+    uint32_t tq1 = 1U + (hcan1.Init.TimeSeg1 >> 16) + 1U + (hcan1.Init.TimeSeg2 >> 20) + 1U;
+    uint32_t tq2 = 1U + (hcan2.Init.TimeSeg1 >> 16) + 1U + (hcan2.Init.TimeSeg2 >> 20) + 1U;
     int length = snprintf(log_buffer, sizeof(log_buffer),
         "\r\n[BOOT] CLIMBER_PARALLEL_20260920 fw=%08lX baud=%lu 8N1 TX=PG14 RX=PG9\r\n"
-        "[CFG] CAN1=%lu bps MIT YAW=CAN%u/0x%02X<-0x%02X PITCH=CAN%u/0x%02X<-0x%02X\r\n"
+        "[CFG] CAN1=%lu CAN2=%lu bps 2006=CAN1/0x%03X R3508=CAN2/0x%03X,%03X "
+        "MIT YAW=CAN%u/0x%02X<-0x%02X PITCH=CAN%u/0x%02X<-0x%02X\r\n"
         "[KEY] HAL:0=OK,1=ERROR,2=BUSY,3=TIMEOUT; queued=mailbox only; age=-1 means never\r\n"
         "[KEY] enable=queued/attempts; IDS:SD=standard data,ED=extended data,SR/ER=remote; ID/DLC=count\r\n",
         (unsigned long)control_firmware_id,
         (unsigned long)huart6.Init.BaudRate,
-        (unsigned long)(HAL_RCC_GetPCLK1Freq() / (hcan1.Init.Prescaler * tq)),
+        (unsigned long)(HAL_RCC_GetPCLK1Freq() / (hcan1.Init.Prescaler * tq1)),
+        (unsigned long)(HAL_RCC_GetPCLK1Freq() / (hcan2.Init.Prescaler * tq2)),
+        (unsigned)(DJI_M1_ID + CONTROL_FEEDER_ESC_ID - 1U),
+        (unsigned)(DJI_M1_ID + CONTROL_FRIC_RIGHT_ID - 1U),
+        (unsigned)(DJI_M1_ID + CONTROL_FRIC_LEFT_ID - 1U),
         (unsigned)GIMBAL_DIRECT_YAW_CAN, (unsigned)GIMBAL_DIRECT_YAW_ID, (unsigned)GIMBAL_DIRECT_YAW_MASTER_ID,
         (unsigned)GIMBAL_DIRECT_PITCH_CAN, (unsigned)GIMBAL_DIRECT_PITCH_ID, (unsigned)GIMBAL_DIRECT_PITCH_MASTER_ID);
     if (length > 0 && length < (int)sizeof(log_buffer))
-        HAL_UART_Transmit(&huart6, (uint8_t *)log_buffer, (uint16_t)length, 20);
+        HAL_UART_Transmit(&huart6, (uint8_t *)log_buffer, (uint16_t)length, 100);
 }
 
 // Called only by the low-priority test task. DMA owns log_buffer until UART is ready.
@@ -171,8 +179,12 @@ void GimbalDebugPoll(void)
     static CanDebugBus bus;
     static CanDebugMotor motor;
     static Motor_s feedback;
+    static DjiMotorMeasure_t feeder;
+    static DjiMotorMeasure_t friction_right;
+    static DjiMotorMeasure_t friction_left;
     static CanDebugId ids[DEBUG_ID_CAPACITY];
     const char * const lec_names[] = {"none", "stuff", "form", "ACK", "bit1", "bit0", "CRC", "software"};
+    ControlHeatDiagnostics heat_diag;
     uint32_t now = HAL_GetTick();
     if (now - last_print < 150U || huart6.gState != HAL_UART_STATE_READY) return;
     last_print = now;
@@ -182,6 +194,7 @@ void GimbalDebugPoll(void)
         __disable_irq();
         uint32_t count = loops, last_loop = loop_ms;
         ControlDiagnostics control = control_diagnostics;
+        heat_diag = control_heat_diagnostics;
         RcRxDiagnostics rx = rc_rx_diagnostics;
         GimbalPitchRc_t pitch = gimbal_pitch_rc;
         now = HAL_GetTick();
@@ -189,14 +202,40 @@ void GimbalDebugPoll(void)
         length = snprintf(log_buffer, sizeof(log_buffer),
             "[CTRL] ms=%lu loops=%lu loop_age=%ld source=%u block=%lu fault=%lu enabled=%u stop_seen=%u rc=%u "
             "left=%u right=%u ch=%d,%d,%d,%d frames=%lu bad=%lu rc_age=%ld "
-            "imu_age=%lu,%lu home=%u done=%u fail=%u settle=%lu home_ms=%lu uart_fail=%lu\r\n",
+            "imu_age=%lu,%lu home=%u done=%u fail=%u settle=%lu home_ms=%lu "
+            "fire=%u gready=%u fric_ready=%u heat_valid=%u busy=%u jam=%u heat=%lu "
+            "feeder_cmd=%ld completed=%lu uart_fail=%lu "
+            "heat_src=%u hv=%u hl=%u hc=%u hp=%u h7=%u/%u/%u age=%ld n=%lu "
+            "ref=%u/%u/%u/%u age=%ld/%ld\r\n",
             (unsigned long)now, (unsigned long)count, Age(now,count,last_loop),
             control.source, (unsigned long)control.block_reason,(unsigned long)control.latched_fault,control.enabled,control.stopped_seen,control.rc_online,
             control.left_switch,control.right_switch,control.ch[0],control.ch[1],control.ch[2],control.ch[3],
             (unsigned long)rx.valid_frames,(unsigned long)rx.invalid_frames,Age(now,rx.valid_frames,rx.last_valid_ms),
             (unsigned long)control.gyro_age_ms,(unsigned long)control.accel_age_ms,
             pitch.homing,pitch.home_complete,pitch.home_failed,(unsigned long)pitch.ready_ms,
-            (unsigned long)pitch.home_elapsed_ms,(unsigned long)uart_failed);
+            (unsigned long)pitch.home_elapsed_ms,
+            (unsigned)control_selector.command.fire,(unsigned)control_gimbal_ready,
+            (unsigned)shoot_control.friction_ready,(unsigned)shoot_control.heat_valid,
+            (unsigned)shoot_control.busy,(unsigned)shoot_control.jammed,
+            (unsigned long)shoot_control.estimated_heat,
+            (long)control_feeder_command,(unsigned long)shoot_control.completed,
+            (unsigned long)uart_failed,
+            (unsigned)heat_diag.source,
+            (unsigned)heat_diag.heat,
+            (unsigned)heat_diag.limit,
+            (unsigned)heat_diag.cooling,
+            (unsigned)heat_diag.power,
+            (unsigned)heat_diag.h7_heat,
+            (unsigned)heat_diag.h7_limit,
+            (unsigned)heat_diag.h7_cooling,
+            heat_diag.h7_age==0xffffffffU?-1L:(long)heat_diag.h7_age,
+            (unsigned long)heat_diag.h7_count,
+            (unsigned)heat_diag.referee_heat,
+            (unsigned)heat_diag.referee_limit,
+            (unsigned)heat_diag.referee_cooling,
+            (unsigned)heat_diag.referee_power,
+            heat_diag.referee_status_age==0xffffffffU?-1L:(long)heat_diag.referee_status_age,
+            heat_diag.referee_heat_age==0xffffffffU?-1L:(long)heat_diag.referee_heat_age);
     } else if (phase <= 2) {
         unsigned index = phase - 1;
         CAN_HandleTypeDef *can = index == 0 ? &hcan1 : &hcan2;
@@ -207,11 +246,14 @@ void GimbalDebugPoll(void)
         __set_PRIMASK(irq);
         length = snprintf(log_buffer, sizeof(log_buffer),
             "[CAN%u] init=%lu/%lu/%lu queued=%lu tx_fail=%lu tx=0x%03lX hal=%lu free=%lu "
+            "txraw=%02X %02X %02X %02X %02X %02X %02X %02X "
             "rx=%lu rx_fail=%lu age=%ld last=0x%03lX ide=%lu dlc=%lu raw=%02X %02X %02X %02X %02X %02X %02X %02X "
             "ESR=%08lX TSR=%08lX err=%08lX BOFF=%lu TEC=%lu REC=%lu LEC=%s\r\n",
             index + 1, (unsigned long)bus.filter_status, (unsigned long)bus.start_status, (unsigned long)bus.notify_status,
             (unsigned long)bus.queued, (unsigned long)bus.tx_failed, (unsigned long)bus.tx_id, (unsigned long)bus.tx_status,
             (unsigned long)HAL_CAN_GetTxMailboxesFreeLevel(can), (unsigned long)bus.rx, (unsigned long)bus.rx_failed,
+            bus.tx_data[0], bus.tx_data[1], bus.tx_data[2], bus.tx_data[3],
+            bus.tx_data[4], bus.tx_data[5], bus.tx_data[6], bus.tx_data[7],
             Age(now, bus.rx, bus.rx_ms), (unsigned long)bus.rx_id, (unsigned long)bus.rx_ide, (unsigned long)bus.rx_dlc,
             bus.data[0], bus.data[1], bus.data[2], bus.data[3], bus.data[4], bus.data[5], bus.data[6], bus.data[7],
             (unsigned long)esr, (unsigned long)tsr, (unsigned long)error, (unsigned long)((esr >> 2) & 1U),
@@ -237,6 +279,28 @@ void GimbalDebugPoll(void)
             (unsigned long)motor.enable_queued, (unsigned long)motor.enable_attempts, (unsigned long)motor.tx_status,
             motor.tx_data[0], motor.tx_data[1], motor.tx_data[2], motor.tx_data[3],
             motor.tx_data[4], motor.tx_data[5], motor.tx_data[6], motor.tx_data[7]);
+    } else if (phase == 7) {
+        __disable_irq();
+        feeder = *GetDjiMotorMeasurePoint(1, CONTROL_FEEDER_ESC_ID - 1U);
+        friction_right = *GetDjiMotorMeasurePoint(2, CONTROL_FRIC_RIGHT_ID - 1U);
+        friction_left = *GetDjiMotorMeasurePoint(2, CONTROL_FRIC_LEFT_ID - 1U);
+        now = HAL_GetTick();
+        __set_PRIMASK(irq);
+        length = snprintf(log_buffer, sizeof(log_buffer),
+            "[DJI] 2006(CAN1/0x%03X) ecd=%u rpm=%d curr=%d temp=%u age=%ld; "
+            "R3508(CAN2/0x%03X) ecd=%u rpm=%d curr=%d temp=%u age=%ld; "
+            "L3508(CAN2/0x%03X) ecd=%u rpm=%d curr=%d temp=%u age=%ld\r\n",
+            (unsigned)(DJI_M1_ID + CONTROL_FEEDER_ESC_ID - 1U),
+            (unsigned)feeder.ecd, (int)feeder.speed_rpm, (int)feeder.given_current,
+            (unsigned)feeder.temperate, Age(now, feeder.last_fdb_time != 0U, feeder.last_fdb_time),
+            (unsigned)(DJI_M1_ID + CONTROL_FRIC_RIGHT_ID - 1U),
+            (unsigned)friction_right.ecd, (int)friction_right.speed_rpm,
+            (int)friction_right.given_current, (unsigned)friction_right.temperate,
+            Age(now, friction_right.last_fdb_time != 0U, friction_right.last_fdb_time),
+            (unsigned)(DJI_M1_ID + CONTROL_FRIC_LEFT_ID - 1U),
+            (unsigned)friction_left.ecd, (int)friction_left.speed_rpm,
+            (int)friction_left.given_current, (unsigned)friction_left.temperate,
+            Age(now, friction_left.last_fdb_time != 0U, friction_left.last_fdb_time));
     } else {
         unsigned index = phase - 5;
         __disable_irq();
@@ -261,6 +325,6 @@ void GimbalDebugPoll(void)
     if (length > 0 && length < (int)sizeof(log_buffer)) {
         if (HAL_UART_Transmit_DMA(&huart6, (uint8_t *)log_buffer, (uint16_t)length) != HAL_OK) uart_failed++;
     } else uart_failed++;
-    phase = (phase + 1) % 7;
+    phase = (phase + 1) % 8;
 }
 #endif

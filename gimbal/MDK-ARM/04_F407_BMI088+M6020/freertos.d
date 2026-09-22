@@ -1,7 +1,7 @@
 04_f407_bmi088+m6020\freertos.o: ../Src/freertos.c
 04_f407_bmi088+m6020\freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-04_f407_bmi088+m6020\freertos.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
-04_f407_bmi088+m6020\freertos.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\freertos.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\freertos.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\freertos.o: ../Inc/FreeRTOSConfig.h
 04_f407_bmi088+m6020\freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 04_f407_bmi088+m6020\freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
@@ -54,7 +54,7 @@
 04_f407_bmi088+m6020\freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h
 04_f407_bmi088+m6020\freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 04_f407_bmi088+m6020\freertos.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
-04_f407_bmi088+m6020\freertos.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
+04_f407_bmi088+m6020\freertos.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdio.h
 04_f407_bmi088+m6020\freertos.o: ../Inc/usart.h
 04_f407_bmi088+m6020\freertos.o: ../application/gimbal_can_debug.h
-04_f407_bmi088+m6020\freertos.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdarg.h
+04_f407_bmi088+m6020\freertos.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdarg.h

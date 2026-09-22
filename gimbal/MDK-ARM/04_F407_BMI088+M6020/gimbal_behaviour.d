@@ -1,12 +1,12 @@
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\gimbal_behaviour.c
-04_f407_bmi088+m6020\gimbal_behaviour.o: E:\keil\core\ARM\ARMCC\Bin\..\include\float.h
+04_f407_bmi088+m6020\gimbal_behaviour.o: E:\STM32\ARM\ARMCC\Bin\..\include\float.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\gimbal_behaviour.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\struct_typedef.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\control_config.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\remote_control.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../bsp/boards/bsp_rc.h
-04_f407_bmi088+m6020\gimbal_behaviour.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
-04_f407_bmi088+m6020\gimbal_behaviour.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
+04_f407_bmi088+m6020\gimbal_behaviour.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdbool.h
+04_f407_bmi088+m6020\gimbal_behaviour.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdio.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../components/devices/motor.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Inc/main.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
@@ -16,7 +16,7 @@
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Include/core_cm4.h
-04_f407_bmi088+m6020\gimbal_behaviour.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\gimbal_behaviour.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Include/cmsis_version.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -24,7 +24,7 @@
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-04_f407_bmi088+m6020\gimbal_behaviour.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\gimbal_behaviour.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
@@ -73,8 +73,8 @@
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\CAN_receive.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../components/algorithm/Include/arm_math.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../Drivers/CMSIS/Include/core_cm4.h
-04_f407_bmi088+m6020\gimbal_behaviour.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
-04_f407_bmi088+m6020\gimbal_behaviour.o: E:\keil\core\ARM\ARMCC\Bin\..\include\math.h
+04_f407_bmi088+m6020\gimbal_behaviour.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\gimbal_behaviour.o: E:\STM32\ARM\ARMCC\Bin\..\include\math.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ../bsp/boards/bsp_buzzer.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\IMU_task.h
 04_f407_bmi088+m6020\gimbal_behaviour.o: ..\application\macro_typedef.h

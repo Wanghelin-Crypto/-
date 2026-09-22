@@ -1,11 +1,11 @@
 ctrlboard-h7_imu\client_ui_backend_jl.o: ..\User\APP\Client_UI_Backend_JL.c
 ctrlboard-h7_imu\client_ui_backend_jl.o: ..\User\APP\Client_UI_Backend_JL.h
-ctrlboard-h7_imu\client_ui_backend_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
-ctrlboard-h7_imu\client_ui_backend_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+ctrlboard-h7_imu\client_ui_backend_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
+ctrlboard-h7_imu\client_ui_backend_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdbool.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ..\User\APP\Referee_Protocol.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ..\User\APP\Referee.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-ctrlboard-h7_imu\client_ui_backend_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+ctrlboard-h7_imu\client_ui_backend_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Core/Inc/FreeRTOSConfig.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
@@ -35,7 +35,7 @@ ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/CMSIS/Include/mpu_armv7.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-ctrlboard-h7_imu\client_ui_backend_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\math.h
+ctrlboard-h7_imu\client_ui_backend_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\math.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio_ex.h
@@ -63,4 +63,4 @@ ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../User/Bsp/bsp_dwt.h
 ctrlboard-h7_imu\client_ui_backend_jl.o: ../Core/Inc/main.h
-ctrlboard-h7_imu\client_ui_backend_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
+ctrlboard-h7_imu\client_ui_backend_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h

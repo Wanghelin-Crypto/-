@@ -8,7 +8,7 @@ ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Include/core_cm7.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Include/cmsis_version.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
@@ -16,8 +16,8 @@ ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Include/mpu_armv7.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\math.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\math.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio_ex.h
@@ -46,9 +46,9 @@ ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_h
 ctrlboard-h7_imu\client_ui_jl.o: ../User/Bsp/bsp_dwt.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Core/Inc/main.h
 ctrlboard-h7_imu\client_ui_jl.o: ..\User\APP\Client_UI_Backend_JL.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdbool.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdio.h
 ctrlboard-h7_imu\client_ui_jl.o: ..\User\APP\Referee.h
 ctrlboard-h7_imu\client_ui_jl.o: ..\User\APP\Referee_Protocol.h
 ctrlboard-h7_imu\client_ui_jl.o: ..\User\APP\SuperCap_task.h
@@ -78,8 +78,8 @@ ctrlboard-h7_imu\client_ui_jl.o: ../User/Devices/BMI088/BMI088driver.h
 ctrlboard-h7_imu\client_ui_jl.o: ../User/Algorithm/EKF/QuaternionEKF.h
 ctrlboard-h7_imu\client_ui_jl.o: ../User/Algorithm/kalman/kalman_filter.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Drivers/CMSIS/DSP/Include/arm_math.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\float.h
-ctrlboard-h7_imu\client_ui_jl.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdlib.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\float.h
+ctrlboard-h7_imu\client_ui_jl.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdlib.h
 ctrlboard-h7_imu\client_ui_jl.o: ../User/Lib/user_lib.h
 ctrlboard-h7_imu\client_ui_jl.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
 ctrlboard-h7_imu\client_ui_jl.o: ..\User\APP\dr16_task.h

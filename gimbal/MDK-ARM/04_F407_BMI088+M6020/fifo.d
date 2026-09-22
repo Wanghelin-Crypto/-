@@ -1,9 +1,9 @@
 04_f407_bmi088+m6020\fifo.o: ..\components\support\fifo.c
 04_f407_bmi088+m6020\fifo.o: ..\components\support\fifo.h
-04_f407_bmi088+m6020\fifo.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
-04_f407_bmi088+m6020\fifo.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
-04_f407_bmi088+m6020\fifo.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
-04_f407_bmi088+m6020\fifo.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdlib.h
+04_f407_bmi088+m6020\fifo.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdio.h
+04_f407_bmi088+m6020\fifo.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\fifo.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\fifo.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdlib.h
 04_f407_bmi088+m6020\fifo.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\fifo.o: ../Inc/stm32f4xx_hal_conf.h
 04_f407_bmi088+m6020\fifo.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
@@ -18,7 +18,7 @@
 04_f407_bmi088+m6020\fifo.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
 04_f407_bmi088+m6020\fifo.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\fifo.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-04_f407_bmi088+m6020\fifo.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\fifo.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
 04_f407_bmi088+m6020\fifo.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
 04_f407_bmi088+m6020\fifo.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
 04_f407_bmi088+m6020\fifo.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h

@@ -4,8 +4,8 @@
 04_f407_bmi088+m6020\user_lib.o: ../application/struct_typedef.h
 04_f407_bmi088+m6020\user_lib.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
 04_f407_bmi088+m6020\user_lib.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-04_f407_bmi088+m6020\user_lib.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
-04_f407_bmi088+m6020\user_lib.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\user_lib.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\user_lib.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\user_lib.o: ../Inc/FreeRTOSConfig.h
 04_f407_bmi088+m6020\user_lib.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 04_f407_bmi088+m6020\user_lib.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
@@ -23,5 +23,5 @@
 04_f407_bmi088+m6020\user_lib.o: ../Drivers/CMSIS/Include/cmsis_version.h
 04_f407_bmi088+m6020\user_lib.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
 04_f407_bmi088+m6020\user_lib.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
-04_f407_bmi088+m6020\user_lib.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
-04_f407_bmi088+m6020\user_lib.o: E:\keil\core\ARM\ARMCC\Bin\..\include\math.h
+04_f407_bmi088+m6020\user_lib.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\user_lib.o: E:\STM32\ARM\ARMCC\Bin\..\include\math.h

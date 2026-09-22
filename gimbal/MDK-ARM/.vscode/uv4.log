@@ -1,3 +1,4 @@
 Load "04_F407_BMI088+M6020\\04_F407_BMI088+M6020.axf" 
-Erase Done.Programming Done.Verify OK.Application running ...
-Flash Load finished at 22:02:20
+Internal DLL Error
+Error: Flash Download failed  -  Target DLL has been cancelled
+Flash Load finished at 02:58:01

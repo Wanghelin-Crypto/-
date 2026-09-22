@@ -4,8 +4,8 @@
 04_f407_bmi088+m6020\music_task.o: ../application/struct_typedef.h
 04_f407_bmi088+m6020\music_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
 04_f407_bmi088+m6020\music_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-04_f407_bmi088+m6020\music_task.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stddef.h
-04_f407_bmi088+m6020\music_task.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdint.h
+04_f407_bmi088+m6020\music_task.o: E:\STM32\ARM\ARMCC\Bin\..\include\stddef.h
+04_f407_bmi088+m6020\music_task.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdint.h
 04_f407_bmi088+m6020\music_task.o: ../Inc/FreeRTOSConfig.h
 04_f407_bmi088+m6020\music_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
 04_f407_bmi088+m6020\music_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
@@ -19,9 +19,9 @@
 04_f407_bmi088+m6020\music_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h
 04_f407_bmi088+m6020\music_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
 04_f407_bmi088+m6020\music_task.o: ../components/support/fifo.h
-04_f407_bmi088+m6020\music_task.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdio.h
-04_f407_bmi088+m6020\music_task.o: E:\keil\core\ARM\ARMCC\Bin\..\include\string.h
-04_f407_bmi088+m6020\music_task.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdlib.h
+04_f407_bmi088+m6020\music_task.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdio.h
+04_f407_bmi088+m6020\music_task.o: E:\STM32\ARM\ARMCC\Bin\..\include\string.h
+04_f407_bmi088+m6020\music_task.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdlib.h
 04_f407_bmi088+m6020\music_task.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 04_f407_bmi088+m6020\music_task.o: ../Inc/stm32f4xx_hal_conf.h
 04_f407_bmi088+m6020\music_task.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
@@ -62,7 +62,7 @@
 04_f407_bmi088+m6020\music_task.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
 04_f407_bmi088+m6020\music_task.o: ..\Music\music_typedef.h
 04_f407_bmi088+m6020\music_task.o: ..\Music\music_start.h
-04_f407_bmi088+m6020\music_task.o: E:\keil\core\ARM\ARMCC\Bin\..\include\stdbool.h
+04_f407_bmi088+m6020\music_task.o: E:\STM32\ARM\ARMCC\Bin\..\include\stdbool.h
 04_f407_bmi088+m6020\music_task.o: ..\Music\music.h
 04_f407_bmi088+m6020\music_task.o: ..\Music\music_calibrate.h
 04_f407_bmi088+m6020\music_task.o: ..\Music\music_rc_offline.h
