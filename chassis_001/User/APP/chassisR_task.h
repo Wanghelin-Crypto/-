@@ -65,7 +65,7 @@
 
 #define Centrifugal_Force_K (10.0f)
 
-#define chassis_x_offset (0.12f)
+#define chassis_x_offset (0.0f)
 
 
 #define CHASSIS_BODY_MASS_KG (16.85f)
@@ -155,6 +155,8 @@ void chassis_support_reset(void);
 float chassis_normal_support(chassis_t *chassis, uint8_t side);
 float chassis_support_allocate(float base_r, float base_l, float request,
                                float cos_r, float cos_l, float *force_r, float *force_l);
+/* Continuous friction compensation; saturation remains at each call site. */
+float chassis_wheel_torque_compensate(float torque);
 uint8_t chassis_support_liftoff(chassis_t *chassis, vmc_leg_t *vmc, INS_t *ins, uint8_t side);
 /* Normal-balance validity envelope: twice the configured motor speed range,
  * after the existing 1/4 joint-angle conversion, plus quantization margin.

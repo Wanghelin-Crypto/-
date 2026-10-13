@@ -53,6 +53,46 @@ extern vmc_leg_t left;
 extern uint8_t spin_flag;
 extern uint8_t step_flag;
 
+chassis_observer_debug_t chassis_observer_debug;
+
+float Chassis_ForwardAcceleration(const INS_t *ins)
+{
+    /* Wheel kinematics measure longitudinal ground velocity. Project the
+     * gravity-compensated navigation acceleration onto that heading rather
+     * than using a fixed world Y axis (which changes sign after a U-turn).
+     * MotionAccel_b already has estimated gravity removed in INS_task. */
+    return -arm_sin_f32(ins->Yaw) * ins->MotionAccel_n[0]
+           +arm_cos_f32(ins->Yaw) * ins->MotionAccel_n[1];
+}
+
+void Chassis_VelocityFeedback_Update(chassis_t *chassis, float wheel_velocity,
+                                    float fused_velocity, float dt)
+{
+    static uint8_t wheel_filter_seeded;
+    if (isfinite(wheel_velocity) && isfinite(dt) && dt > 0.0f) {
+        if (!wheel_filter_seeded) {
+            chassis_observer_debug.wheel_velocity = wheel_velocity;
+            wheel_filter_seeded = 1u;
+        } else {
+            /* 20 ms pole smooths encoder/leg differentiation without the
+             * roughly 90 ms lag and DC acceleration bias of the fused state.
+             * No velocity deadband: actual slow rolling remains observable. */
+            float alpha = dt / (0.02f + dt);
+            chassis_observer_debug.wheel_velocity += alpha *
+                (wheel_velocity - chassis_observer_debug.wheel_velocity);
+        }
+    }
+    chassis_observer_debug.fused_velocity = fused_velocity;
+    chassis_observer_debug.wheel_feedback_active =
+        !chassis_motion_active && fabsf(chassis->v_set) < 0.01f &&
+        chassis_control_mode != 4u;
+    if (chassis_observer_debug.wheel_feedback_active || !isfinite(fused_velocity)) {
+        chassis->v_filter = chassis_observer_debug.wheel_velocity;
+    } else {
+        chassis->v_filter = fused_velocity;
+    }
+}
+
 void Chassis_PositionHold_Update(chassis_t *chassis, float body_velocity, float dt)
 {
     uint32_t irq = __get_PRIMASK();
@@ -63,12 +103,39 @@ void Chassis_PositionHold_Update(chassis_t *chassis, float body_velocity, float 
     if (!chassis->start_flag || chassis->start_time_flag || chassis->recover_flag ||
         chassis_motion_active || chassis->jump_flag || step_flag ||
         chassis->left_liftoff_flag || chassis->right_liftoff_flag) {
+        chassis_observer_debug.hold_stable_ticks = 0u;
+        chassis_observer_debug.position_hold_active = 0u;
         chassis->x_filter = chassis->x_set = 0.0f;
-    } else if (isfinite(body_velocity) && isfinite(dt) && dt > 0.0f) {
-        if (!isfinite(chassis->x_filter)) chassis->x_filter = 0.0f;
-        /* A real disturbance, including speed above 1.5 m/s, must not keep
-         * resetting the hold reference. Invalid samples simply contribute zero. */
-        chassis->x_filter += body_velocity * dt;
+    } else {
+        if (!chassis_observer_debug.position_hold_active) {
+            uint8_t pose_stable = isfinite(body_velocity) &&
+                fabsf(body_velocity) < 0.25f && fabsf(chassis->v_set) < 0.01f &&
+                isfinite(chassis->myPithR) && isfinite(chassis->myPithL) &&
+                fabsf(chassis->myPithR) < 0.3f && fabsf(chassis->myPithL) < 0.3f &&
+                isfinite(chassis->myPithGyroR) && isfinite(chassis->myPithGyroL) &&
+                isfinite(right.d_theta) && isfinite(left.d_theta) &&
+                isfinite(right.d_L0) && isfinite(left.d_L0) &&
+                fabsf(chassis->myPithGyroR) < 0.25f &&
+                fabsf(chassis->myPithGyroL) < 0.25f &&
+                fabsf(right.d_theta) < 0.5f && fabsf(left.d_theta) < 0.5f &&
+                fabsf(right.d_L0) < 0.1f && fabsf(left.d_L0) < 0.1f &&
+                isfinite(dt) && dt > 0.0f;
+
+            if (pose_stable) {
+                if (chassis_observer_debug.hold_stable_ticks < 50u)
+                    chassis_observer_debug.hold_stable_ticks++;
+            } else {
+                chassis_observer_debug.hold_stable_ticks = 0u;
+            }
+            /* Capture once after stand-up. Subsequent pushes/rocking must
+             * keep the same reference rather than clearing real displacement. */
+            chassis->x_filter = chassis->x_set = 0.0f;
+            if (chassis_observer_debug.hold_stable_ticks >= 50u)
+                chassis_observer_debug.position_hold_active = 1u;
+        } else if (isfinite(body_velocity) && isfinite(dt) && dt > 0.0f) {
+            if (!isfinite(chassis->x_filter)) chassis->x_filter = 0.0f;
+            chassis->x_filter += body_velocity * dt;
+        }
     }
     __set_PRIMASK(irq);
 }
@@ -100,10 +167,10 @@ void 	Observe_task(void)
 		vlb=wl*0.065f+left.L0*left.d_theta*arm_cos_f32(left.theta)+left.d_L0*arm_sin_f32(left.theta);//机体b系的速度
 		
 		aver_v=(vrb-vlb)/2.0f;//取平均
-    // xvEstimateKF_Update(&vaEstimateKF,INS.MotionAccel_n[1],aver_v);
-    xvEstimateKF_Update(&vaEstimateKF,INS.MotionAccel_b[1] + INS.Gyro[2] * INS.Gyro[2] * 0.17f,aver_v);
-
-    chassis_move.v_filter=vel_acc[0];//得到卡尔曼滤波后的速度 
+    chassis_observer_debug.forward_acceleration = Chassis_ForwardAcceleration(&INS);
+    xvEstimateKF_Update(&vaEstimateKF, chassis_observer_debug.forward_acceleration, aver_v);
+    Chassis_VelocityFeedback_Update(&chassis_move, aver_v, vel_acc[0],
+                                   (float)OBSERVE_TIME/1000.0f);
     
     Chassis_PositionHold_Update(&chassis_move, aver_v, (float)OBSERVE_TIME/1000.0f);
     

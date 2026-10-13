@@ -280,10 +280,8 @@ void chassisL_control_loop(chassis_t *chassis,vmc_leg_t *vmcl,INS_t *ins,float *
 	
 	chassis->wheel_motor[1].wheel_T= chassis->wheel_motor[1].wheel_T-chassis->turn_T + chassis->Spin_T;	//轮毂电机输出力矩
 
-	// chassis->wheel_motor[1].wheel_T = 0;
-
-	if(chassis->wheel_motor[1].wheel_T > 0.3f){chassis->wheel_motor[1].wheel_T += 0.3f;}
-	else if(chassis->wheel_motor[1].wheel_T < -0.3f){chassis->wheel_motor[1].wheel_T -= 0.3f;}
+	if (!chassis->start_flag) chassis->wheel_motor[1].wheel_T = 0.0f;
+	chassis->wheel_motor[1].wheel_T = chassis_wheel_torque_compensate(chassis->wheel_motor[1].wheel_T);
 
 	mySaturate(&chassis->wheel_motor[1].wheel_T,-4.5f,4.5f);
 	

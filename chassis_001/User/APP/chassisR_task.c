@@ -700,6 +700,18 @@ void chassis_power_limit(void)
 	}
 }
 
+float chassis_wheel_torque_compensate(float torque)
+{
+    if (!isfinite(torque)) return 0.0f;
+    float magnitude = fabsf(torque);
+    /* The previous +/-0.3 step at |T|=0.3 repeatedly kicked the wheels
+     * during small balance corrections. Ramp the same maximum compensation
+     * over 0.3..0.6 instead; low-torque feedback gains remain unchanged. */
+    if (magnitude <= 0.3f) return torque;
+    float compensation = fminf(magnitude - 0.3f, 0.3f);
+    return torque + (torque > 0.0f ? compensation : -compensation);
+}
+
 void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *LQR_K,PidTypeDef *leg,PidTypeDef *LegSwing)
 {
     chassis_trace_sample_t trace;
@@ -747,7 +759,14 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
             chassis->turn_T=Turn_Pid.Kp*chassis_motion_heading-Turn_Pid.Kd*ins->Gyro[2];
             chassis->turn_set=chassis->total_yaw;
         } else {
-            if (previous_mode != 3u || previous_motion) chassis->turn_set=chassis->total_yaw;
+            /* Refresh a stale heading reference when stationary mode 3 is
+             * entered or the stored error is clearly invalid. Keep normal
+             * small-error heading hold active while standing. */
+            if (previous_mode != 3u || previous_motion ||
+                fabsf(angle_wrap(chassis->turn_set - chassis->total_yaw,
+                                 2.0f*pi)) > 0.5f) {
+                chassis->turn_set=chassis->total_yaw;
+            }
             chassis->turn_T=Turn_Pid.Kp*angle_wrap(chassis->turn_set-chassis->total_yaw,2.0f*pi)
                            -Turn_Pid.Kd*ins->Gyro[2];
         }
@@ -772,6 +791,13 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
 		half_spin_flag=0;
 		break;
 	}
+    /* The self-start/leg-length ramp can move the body before neutral mode 3
+     * becomes stationary. Do not turn that startup displacement into a large
+     * position-hold correction on the first balance cycle. */
+    if (chassis_control_mode == 3u && !chassis_motion_active &&
+        (previous_mode != 3u || previous_motion)) {
+        chassis->x_filter = chassis->x_set = 0.0f;
+    }
     previous_mode = chassis_control_mode;
     previous_motion = chassis_motion_active;
     /* The direct heading PD bypasses PID_Calc, so apply its configured limit
@@ -783,7 +809,10 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
 	{
 		chassis->Spin_T=PID_Calc(&Spin_Steady_Pid,chassis_move.wheel_motor[0].wheel_T-chassis_move.wheel_motor[1].wheel_T,0.0f);
 	}
-	chassis->Spin_T=0.0f;
+	else
+	{
+		chassis->Spin_T=0.0f;
+	}
 
 	//行进速度pid计算
 	chassis->speed_pid_output = PID_Calc(&speed_Pid,chassis->v_filter,chassis->v_set);
@@ -836,9 +865,16 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
 				+LQR_K[11]*(-chassis->myPithGyroR-0.0f));//髋关节输出力矩
 
 	chassis->wheel_motor[0].wheel_T=chassis->wheel_motor[0].wheel_T-chassis->turn_T - chassis->Spin_T;	//轮毂电机输出力矩
+	/* A stopped chassis must not retain a saturated internal wheel command.
+	 * The CAN path already sends zero while start_flag is clear; clear the
+	 * shared state here as well so a later re-arm cannot inherit stale torque. */
+	if (!chassis->start_flag)
+	{
+		chassis->wheel_motor[0].wheel_T = 0.0f;
+		chassis->wheel_motor[1].wheel_T = 0.0f;
+	}
 
-	if(chassis->wheel_motor[0].wheel_T > 0.3f){chassis->wheel_motor[0].wheel_T += 0.3f;}
-	else if(chassis->wheel_motor[0].wheel_T < -0.3f){chassis->wheel_motor[0].wheel_T -= 0.3f;}
+	chassis->wheel_motor[0].wheel_T = chassis_wheel_torque_compensate(chassis->wheel_motor[0].wheel_T);
 		
 	mySaturate(&chassis->wheel_motor[0].wheel_T,-4.5f,4.5f);	
 	

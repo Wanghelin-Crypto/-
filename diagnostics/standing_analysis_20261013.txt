@@ -1,0 +1,125 @@
+﻿FILE C:\Users\2511853473\Desktop\��ʱ�ļ��ļ���\emberprobe-live-20261013-170533.csv ROWS 377
+INTERVAL (0.0, 0.0) 2026-10-13T09:03:59.278000+00:00 2026-10-13T09:04:07.003000+00:00 38
+INTERVAL (1.0, 0.0) 2026-10-13T09:04:07.232000+00:00 2026-10-13T09:04:07.232000+00:00 1
+INTERVAL (1.0, 3.0) 2026-10-13T09:04:07.461000+00:00 2026-10-13T09:05:17.124000+00:00 308
+INTERVAL (0.0, 3.0) 2026-10-13T09:05:17.359000+00:00 2026-10-13T09:05:17.359000+00:00 1
+INTERVAL (0.0, 0.0) 2026-10-13T09:05:17.559000+00:00 2026-10-13T09:05:24.361000+00:00 29
+STATS (0.0, 0.0) 2026-10-13T09:03:59.278000+00:00 n 38
+chassis_move.v_set {"n": 38, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.v_filter {"n": 38, "min": -0.012472564354538918, "max": -0.009174169972538948, "mean": -0.010965993627905846, "sd": 0.0008889711688631707}
+chassis_move.v_filter_test {"n": 38, "min": -0.0030834339559078217, "max": 0.004108051769435406, "mean": -0.00022989580151931333, "sd": 0.0015121817796389912}
+chassis_move.x_filter {"n": 38, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[0].wheel_T {"n": 38, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[1].wheel_T {"n": 38, "min": -4.5, "max": -4.5, "mean": -4.5, "sd": 0.0}
+chassis_move.myPithR {"n": 38, "min": -0.031586404889822006, "max": -0.02902805618941784, "mean": -0.029902924881561807, "sd": 0.0008289985769157159}
+chassis_move.myPithGyroR {"n": 38, "min": 0.0036219097673892975, "max": 0.0071057286113500595, "mean": 0.005119396888307835, "sd": 0.000805336529899395}
+right.FN {"n": 38, "min": 30.98740577697754, "max": 34.41072463989258, "mean": 32.92794463509008, "sd": 0.7775301730884988}
+left.FN {"n": 38, "min": 177.86639404296875, "max": 181.15536499023438, "mean": 179.54544027228104, "sd": 0.8122238638072188}
+filtered_minus_raw {"n": 38, "min": -0.015675283037126064, "max": -0.008009925251826644, "mean": -0.010736097826386532, "sd": 0.0016881047149742462}
+LAST10S {'chassis_move.v_set': 0.0, 'chassis_move.v_filter': -0.010966, 'chassis_move.v_filter_test': -0.00023, 'chassis_move.x_filter': 0.0, 'chassis_move.wheel_motor[0].wheel_T': 0.0, 'chassis_move.wheel_motor[1].wheel_T': -4.5, 'chassis_move.myPithR': -0.029903, 'chassis_move.myPithGyroR': 0.005119, 'right.FN': 32.927945, 'left.FN': 179.54544}
+force_gate_count 38.0
+torque_gap_count {'chassis_move.wheel_motor[0].wheel_T': 0, 'chassis_move.wheel_motor[1].wheel_T': 0}
+position_resets []
+STATS (1.0, 3.0) 2026-10-13T09:04:12.491000+00:00 n 285
+chassis_move.v_set {"n": 285, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.v_filter {"n": 285, "min": -0.05679037421941757, "max": 0.08015359193086624, "mean": -0.003304797445378969, "sd": 0.03404791803215421}
+chassis_move.v_filter_test {"n": 285, "min": -0.06632811576128006, "max": 0.11234936118125916, "mean": 0.010742753755766898, "sd": 0.0368084311265407}
+chassis_move.x_filter {"n": 285, "min": -0.2890063524246216, "max": 0.24780432879924774, "mean": 0.08740187373232881, "sd": 0.10759564704077412}
+chassis_move.wheel_motor[0].wheel_T {"n": 285, "min": -0.7298246026039124, "max": 0.2920636534690857, "mean": -0.060315990330357304, "sd": 0.13712341374243744}
+chassis_move.wheel_motor[1].wheel_T {"n": 285, "min": -0.275007426738739, "max": 0.7226552367210388, "mean": 0.05477107398277312, "sd": 0.12502844013320005}
+chassis_move.myPithR {"n": 285, "min": 0.026216164231300354, "max": 0.04796981066465378, "mean": 0.038966044561381925, "sd": 0.004308678925498037}
+chassis_move.myPithGyroR {"n": 285, "min": -0.07531734555959702, "max": 0.06578574329614639, "mean": 0.005823109754751306, "sd": 0.018161102522727336}
+right.FN {"n": 285, "min": 39.78214645385742, "max": 107.22250366210938, "mean": 94.57823519790382, "sd": 10.455115959940807}
+left.FN {"n": 285, "min": 62.458518981933594, "max": 113.4214096069336, "mean": 104.50087175871197, "sd": 5.717247431469933}
+filtered_minus_raw {"n": 285, "min": -0.055637648329138756, "max": 0.02545740082859993, "mean": -0.014047551201145867, "sd": 0.011771284643761785}
+LAST10S {'chassis_move.v_set': 0.0, 'chassis_move.v_filter': -0.017333, 'chassis_move.v_filter_test': -0.003311, 'chassis_move.x_filter': 0.158193, 'chassis_move.wheel_motor[0].wheel_T': -0.060634, 'chassis_move.wheel_motor[1].wheel_T': 0.032586, 'chassis_move.myPithR': 0.039705, 'chassis_move.myPithGyroR': 0.007591, 'right.FN': 95.745342, 'left.FN': 104.657855}
+force_gate_count 1.0
+torque_gap_count {'chassis_move.wheel_motor[0].wheel_T': 0, 'chassis_move.wheel_motor[1].wheel_T': 0}
+position_resets [('2026-10-13T09:05:17.124000+00:00', 0.1341307908296585, 0.0)]
+STATS (0.0, 0.0) 2026-10-13T09:05:17.559000+00:00 n 29
+chassis_move.v_set {"n": 29, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.v_filter {"n": 29, "min": -0.17358246445655823, "max": 0.058204300701618195, "mean": -0.014600667877700823, "sd": 0.03388104867960134}
+chassis_move.v_filter_test {"n": 29, "min": -0.3529565632343292, "max": 0.26483863592147827, "mean": -0.00011474870678222063, "sd": 0.08419036986451185}
+chassis_move.x_filter {"n": 29, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[0].wheel_T {"n": 29, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[1].wheel_T {"n": 29, "min": -4.5, "max": 0.0, "mean": -4.232780308559023, "sd": 0.934456361628617}
+chassis_move.myPithR {"n": 29, "min": -0.022775055840611458, "max": 0.1334446668624878, "mean": -0.008346125258710878, "sd": 0.035881840188451405}
+chassis_move.myPithGyroR {"n": 29, "min": -0.8430432081222534, "max": 0.3471662104129791, "mean": -0.013471882292551213, "sd": 0.17387125746231494}
+right.FN {"n": 29, "min": 60.20772933959961, "max": 180.07557678222656, "mean": 69.4675073294804, "sd": 24.036018978599383}
+left.FN {"n": 29, "min": 107.93826293945312, "max": 170.20785522460938, "mean": 165.33567283893453, "sd": 11.277522640984941}
+filtered_minus_raw {"n": 29, "min": -0.20663433521986008, "max": 0.179374098777771, "mean": -0.014485919170918602, "sd": 0.05298476068517571}
+LAST10S {'chassis_move.v_set': 0.0, 'chassis_move.v_filter': -0.014601, 'chassis_move.v_filter_test': -0.000115, 'chassis_move.x_filter': 0.0, 'chassis_move.wheel_motor[0].wheel_T': 0.0, 'chassis_move.wheel_motor[1].wheel_T': -4.23278, 'chassis_move.myPithR': -0.008346, 'chassis_move.myPithGyroR': -0.013472, 'right.FN': 69.467507, 'left.FN': 165.335673}
+force_gate_count 0.0
+torque_gap_count {'chassis_move.wheel_motor[0].wheel_T': 0, 'chassis_move.wheel_motor[1].wheel_T': 0}
+position_resets []
+FILE emberprobe-live-20261013-172746.csv ROWS 970
+INTERVAL (0.0, 0.0) 2026-10-13T09:03:59.278000+00:00 2026-10-13T09:04:07.003000+00:00 38
+INTERVAL (1.0, 0.0) 2026-10-13T09:04:07.232000+00:00 2026-10-13T09:04:07.232000+00:00 1
+INTERVAL (1.0, 3.0) 2026-10-13T09:04:07.461000+00:00 2026-10-13T09:05:17.124000+00:00 308
+INTERVAL (0.0, 3.0) 2026-10-13T09:05:17.359000+00:00 2026-10-13T09:05:17.359000+00:00 1
+INTERVAL (0.0, 0.0) 2026-10-13T09:05:17.559000+00:00 2026-10-13T09:24:59.493000+00:00 64
+INTERVAL (1.0, 3.0) 2026-10-13T09:24:59.690000+00:00 2026-10-13T09:27:40.456000+00:00 558
+STATS (0.0, 0.0) 2026-10-13T09:03:59.278000+00:00 n 38
+chassis_move.v_set {"n": 38, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.v_filter {"n": 38, "min": -0.012472564354538918, "max": -0.009174169972538948, "mean": -0.010965993627905846, "sd": 0.0008889711688631707}
+chassis_move.v_filter_test {"n": 38, "min": -0.0030834339559078217, "max": 0.004108051769435406, "mean": -0.00022989580151931333, "sd": 0.0015121817796389912}
+chassis_move.x_filter {"n": 38, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[0].wheel_T {"n": 38, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[1].wheel_T {"n": 38, "min": -4.5, "max": -4.5, "mean": -4.5, "sd": 0.0}
+chassis_move.myPithR {"n": 38, "min": -0.031586404889822006, "max": -0.02902805618941784, "mean": -0.029902924881561807, "sd": 0.0008289985769157159}
+chassis_move.myPithGyroR {"n": 38, "min": 0.0036219097673892975, "max": 0.0071057286113500595, "mean": 0.005119396888307835, "sd": 0.000805336529899395}
+right.FN {"n": 38, "min": 30.98740577697754, "max": 34.41072463989258, "mean": 32.92794463509008, "sd": 0.7775301730884988}
+left.FN {"n": 38, "min": 177.86639404296875, "max": 181.15536499023438, "mean": 179.54544027228104, "sd": 0.8122238638072188}
+filtered_minus_raw {"n": 38, "min": -0.015675283037126064, "max": -0.008009925251826644, "mean": -0.010736097826386532, "sd": 0.0016881047149742462}
+LAST10S {'chassis_move.v_set': 0.0, 'chassis_move.v_filter': -0.010966, 'chassis_move.v_filter_test': -0.00023, 'chassis_move.x_filter': 0.0, 'chassis_move.wheel_motor[0].wheel_T': 0.0, 'chassis_move.wheel_motor[1].wheel_T': -4.5, 'chassis_move.myPithR': -0.029903, 'chassis_move.myPithGyroR': 0.005119, 'right.FN': 32.927945, 'left.FN': 179.54544}
+force_gate_count 38.0
+torque_gap_count {'chassis_move.wheel_motor[0].wheel_T': 0, 'chassis_move.wheel_motor[1].wheel_T': 0}
+position_resets []
+STATS (1.0, 3.0) 2026-10-13T09:04:12.491000+00:00 n 285
+chassis_move.v_set {"n": 285, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.v_filter {"n": 285, "min": -0.05679037421941757, "max": 0.08015359193086624, "mean": -0.003304797445378969, "sd": 0.03404791803215421}
+chassis_move.v_filter_test {"n": 285, "min": -0.06632811576128006, "max": 0.11234936118125916, "mean": 0.010742753755766898, "sd": 0.0368084311265407}
+chassis_move.x_filter {"n": 285, "min": -0.2890063524246216, "max": 0.24780432879924774, "mean": 0.08740187373232881, "sd": 0.10759564704077412}
+chassis_move.wheel_motor[0].wheel_T {"n": 285, "min": -0.7298246026039124, "max": 0.2920636534690857, "mean": -0.060315990330357304, "sd": 0.13712341374243744}
+chassis_move.wheel_motor[1].wheel_T {"n": 285, "min": -0.275007426738739, "max": 0.7226552367210388, "mean": 0.05477107398277312, "sd": 0.12502844013320005}
+chassis_move.myPithR {"n": 285, "min": 0.026216164231300354, "max": 0.04796981066465378, "mean": 0.038966044561381925, "sd": 0.004308678925498037}
+chassis_move.myPithGyroR {"n": 285, "min": -0.07531734555959702, "max": 0.06578574329614639, "mean": 0.005823109754751306, "sd": 0.018161102522727336}
+right.FN {"n": 285, "min": 39.78214645385742, "max": 107.22250366210938, "mean": 94.57823519790382, "sd": 10.455115959940807}
+left.FN {"n": 285, "min": 62.458518981933594, "max": 113.4214096069336, "mean": 104.50087175871197, "sd": 5.717247431469933}
+filtered_minus_raw {"n": 285, "min": -0.055637648329138756, "max": 0.02545740082859993, "mean": -0.014047551201145867, "sd": 0.011771284643761785}
+LAST10S {'chassis_move.v_set': 0.0, 'chassis_move.v_filter': -0.017333, 'chassis_move.v_filter_test': -0.003311, 'chassis_move.x_filter': 0.158193, 'chassis_move.wheel_motor[0].wheel_T': -0.060634, 'chassis_move.wheel_motor[1].wheel_T': 0.032586, 'chassis_move.myPithR': 0.039705, 'chassis_move.myPithGyroR': 0.007591, 'right.FN': 95.745342, 'left.FN': 104.657855}
+force_gate_count 1.0
+torque_gap_count {'chassis_move.wheel_motor[0].wheel_T': 0, 'chassis_move.wheel_motor[1].wheel_T': 0}
+position_resets [('2026-10-13T09:05:17.124000+00:00', 0.1341307908296585, 0.0)]
+STATS (0.0, 0.0) 2026-10-13T09:05:17.559000+00:00 n 64
+chassis_move.v_set {"n": 64, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.v_filter {"n": 64, "min": -0.17358246445655823, "max": 0.058204300701618195, "mean": -0.016288138009258546, "sd": 0.02285996949996743}
+chassis_move.v_filter_test {"n": 64, "min": -0.3529565632343292, "max": 0.26483863592147827, "mean": -0.0003866341138518692, "sd": 0.056713101072127875}
+chassis_move.x_filter {"n": 64, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[0].wheel_T {"n": 64, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.wheel_motor[1].wheel_T {"n": 64, "min": -4.5, "max": 0.0, "mean": -4.378916077315807, "sd": 0.642936529209584}
+chassis_move.myPithR {"n": 64, "min": -0.022775055840611458, "max": 0.1334446668624878, "mean": -0.01167213723238092, "sd": 0.02434420779834888}
+chassis_move.myPithGyroR {"n": 64, "min": -0.8430432081222534, "max": 0.3471662104129791, "mean": -0.0017133107612608, "sd": 0.11753062411641177}
+right.FN {"n": 64, "min": 60.200462341308594, "max": 180.07557678222656, "mean": 65.00466388463974, "sd": 16.68796275725475}
+left.FN {"n": 64, "min": 107.93826293945312, "max": 170.20785522460938, "mean": 167.05985116958618, "sd": 7.764447426263627}
+filtered_minus_raw {"n": 64, "min": -0.20663433521986008, "max": 0.179374098777771, "mean": -0.015901503895406677, "sd": 0.035754209733417384}
+LAST10S {'chassis_move.v_set': 0.0, 'chassis_move.v_filter': -0.017686, 'chassis_move.v_filter_test': -0.000612, 'chassis_move.x_filter': 0.0, 'chassis_move.wheel_motor[0].wheel_T': 0.0, 'chassis_move.wheel_motor[1].wheel_T': -4.5, 'chassis_move.myPithR': -0.014428, 'chassis_move.myPithGyroR': 0.00803, 'right.FN': 61.306879, 'left.FN': 168.488456}
+force_gate_count 0.0
+torque_gap_count {'chassis_move.wheel_motor[0].wheel_T': 0, 'chassis_move.wheel_motor[1].wheel_T': 0}
+position_resets []
+STATS (1.0, 3.0) 2026-10-13T09:25:04.809000+00:00 n 535
+chassis_move.v_set {"n": 535, "min": 0.0, "max": 0.0, "mean": 0.0, "sd": 0.0}
+chassis_move.v_filter {"n": 535, "min": -0.05953940749168396, "max": 0.0896785706281662, "mean": -0.014796069946094356, "sd": 0.024596293935603614}
+chassis_move.v_filter_test {"n": 535, "min": -0.06568653136491776, "max": 0.11821147799491882, "mean": 0.0032613166959338307, "sd": 0.027472355666558163}
+chassis_move.x_filter {"n": 535, "min": -0.17385901510715485, "max": 0.42760276794433594, "mean": 0.2786218069398027, "sd": 0.10324391439285599}
+chassis_move.wheel_motor[0].wheel_T {"n": 535, "min": -0.6728023290634155, "max": 0.2463008463382721, "mean": -0.07779738173132467, "sd": 0.11685732789191017}
+chassis_move.wheel_motor[1].wheel_T {"n": 535, "min": -0.2695348858833313, "max": 0.6157753467559814, "mean": 0.09322717250368305, "sd": 0.11897157548179024}
+chassis_move.myPithR {"n": 535, "min": 0.01988169550895691, "max": 0.03577539324760437, "mean": 0.02880279059722045, "sd": 0.0029180356504954017}
+chassis_move.myPithGyroR {"n": 535, "min": -0.07081873714923859, "max": 0.057105131447315216, "mean": 0.007986052251593906, "sd": 0.01829243821341429}
+right.FN {"n": 535, "min": 80.04507446289062, "max": 90.7139892578125, "mean": 84.71721938659097, "sd": 1.7807296262998107}
+left.FN {"n": 535, "min": 72.7191162109375, "max": 82.84222412109375, "mean": 77.55049027772708, "sd": 1.8516932201681597}
+filtered_minus_raw {"n": 535, "min": -0.06374959833920002, "max": 0.01294692070223391, "mean": -0.018057386642028186, "sd": 0.010583797963716548}
+LAST10S {'chassis_move.v_set': 0.0, 'chassis_move.v_filter': -0.019047, 'chassis_move.v_filter_test': -0.001583, 'chassis_move.x_filter': 0.326381, 'chassis_move.wheel_motor[0].wheel_T': -0.091318, 'chassis_move.wheel_motor[1].wheel_T': 0.082204, 'chassis_move.myPithR': 0.023968, 'chassis_move.myPithGyroR': 0.008288, 'right.FN': 83.335883, 'left.FN': 77.355077}
+force_gate_count 0.0
+torque_gap_count {'chassis_move.wheel_motor[0].wheel_T': 0, 'chassis_move.wheel_motor[1].wheel_T': 0}
+position_resets []
