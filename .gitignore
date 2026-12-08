@@ -1,0 +1,33 @@
+# Keil / MDK 编译产物
+*.crf
+*.d
+*.o
+*.axf
+*.hex
+*.elf
+*.map
+*.lst
+*.sbr
+*.dep
+*.lnp
+*.bak
+*.out
+*.uvguix.*
+*.uvoptx.bak
+
+# 调试与探针日志
+*.csv
+*.bin
+
+# 备份目录
+**/backups/
+
+# 临时文件与工具缓存
+.emberprobe-stage-*/
+*.tmp
+*.swp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

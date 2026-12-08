@@ -14,8 +14,10 @@ typedef struct {
     float fused_velocity;
     float forward_acceleration;
     uint16_t hold_stable_ticks;
+    uint16_t hold_quiet_ticks;
     uint8_t wheel_feedback_active;
     uint8_t position_hold_active;
+    uint8_t hold_push_armed;
 } chassis_observer_debug_t;
 extern chassis_observer_debug_t chassis_observer_debug;
 float Chassis_ForwardAcceleration(const INS_t *ins);

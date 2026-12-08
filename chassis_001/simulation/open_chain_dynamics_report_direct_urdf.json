@@ -1,0 +1,267 @@
+{
+  "urdf": "C:\\Users\\2511853473\\Documents\\Codex\\2026-11-18\\e-robomaster-chassis-001-simulation\\work\\my_robot_urdf_extract\\6\u8fde\u67461.SLDASM\\6\u8fde\u67461.SLDASM.urdf",
+  "total_mass_kg": 22.469670830308626,
+  "expected_total_mass_kg": 22.46967083030863,
+  "total_mass_error_kg": -3.552713678800501e-15,
+  "wheel_radius_used_m": 0.0675,
+  "joints": [
+    {
+      "name": "lf0_joint",
+      "parent": "base_link",
+      "child": "lf0_Link",
+      "type": "continuous",
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "effort_limit_nm": 40.0
+    },
+    {
+      "name": "lf1_Joint",
+      "parent": "lf0_Link",
+      "child": "lf1_Link",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "effort_limit_nm": 40.0
+    },
+    {
+      "name": "l_wheel_Joint",
+      "parent": "lf1_Link",
+      "child": "l_wheel_Link",
+      "type": "continuous",
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "effort_limit_nm": 7.8
+    },
+    {
+      "name": "rf0_Joint",
+      "parent": "base_link",
+      "child": "rf0_Link",
+      "type": "continuous",
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "effort_limit_nm": 40.0
+    },
+    {
+      "name": "rf1_Joint",
+      "parent": "rf0_Link",
+      "child": "rf1_Link",
+      "type": "revolute",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "effort_limit_nm": 40.0
+    },
+    {
+      "name": "r_wheel_Joint",
+      "parent": "rf1_Link",
+      "child": "r_wheel_Link",
+      "type": "continuous",
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "effort_limit_nm": 7.8
+    }
+  ],
+  "sides": {
+    "left": {
+      "hip_joint_names": [
+        "lf0_joint",
+        "lf1_Joint"
+      ],
+      "wheel_link": "l_wheel_Link",
+      "q_rad": [
+        0.0,
+        0.0
+      ],
+      "wheel_center_xyz_m": [
+        0.0,
+        0.2152,
+        -0.15
+      ],
+      "jacobian_xz_m_per_rad": [
+        [
+          0.15,
+          0.15
+        ],
+        [
+          0.0,
+          0.2
+        ]
+      ],
+      "jacobian_fd_xz_m_per_rad": [
+        [
+          0.14999999992104662,
+          0.14999999992104662
+        ],
+        [
+          0.0,
+          0.19999999989472883
+        ]
+      ],
+      "jacobian_max_abs_error": 1.0527118066150365e-10,
+      "task_force_xz_n": [
+        35.0,
+        140.0
+      ],
+      "mapped_hip_torque_nm": [
+        5.25,
+        33.25
+      ],
+      "mass_matrix_kg_m2": [
+        [
+          0.024616523685550742,
+          0.009344612043753952
+        ],
+        [
+          0.009344612043753952,
+          0.027568461548238613
+        ]
+      ],
+      "mass_matrix_eigenvalues": [
+        0.01663203498871601,
+        0.03555295024507334
+      ],
+      "mass_matrix_symmetric_error": 0.0,
+      "gravity_generalized_torque_nm": [
+        -0.811656675333208,
+        0.8938798181949726
+      ],
+      "hip_chain_mass_kg": 1.197238590308626,
+      "dynamics_test_qdd_rad_s2": [
+        1.2,
+        -0.8
+      ],
+      "dynamics_test_tau_nm": [
+        -0.7895925365455503,
+        0.8830385834088865
+      ],
+      "dynamics_recovered_qdd_rad_s2": [
+        1.1999999999999968,
+        -0.7999999999999979
+      ],
+      "dynamics_residual_nm": [
+        0.0,
+        0.0
+      ],
+      "static_force_plus_gravity_tau_nm": [
+        4.438343324666792,
+        34.143879818194975
+      ],
+      "power_identity_error": 0.0
+    },
+    "right": {
+      "hip_joint_names": [
+        "rf0_Joint",
+        "rf1_Joint"
+      ],
+      "wheel_link": "r_wheel_Link",
+      "q_rad": [
+        0.0,
+        0.0
+      ],
+      "wheel_center_xyz_m": [
+        0.0,
+        -0.24730000000000002,
+        -0.15
+      ],
+      "jacobian_xz_m_per_rad": [
+        [
+          0.15,
+          -0.15
+        ],
+        [
+          0.0,
+          -0.2
+        ]
+      ],
+      "jacobian_fd_xz_m_per_rad": [
+        [
+          0.14999999992104662,
+          -0.14999999992104662
+        ],
+        [
+          0.0,
+          -0.19999999989472883
+        ]
+      ],
+      "jacobian_max_abs_error": 1.0527118066150365e-10,
+      "task_force_xz_n": [
+        35.0,
+        140.0
+      ],
+      "mapped_hip_torque_nm": [
+        5.25,
+        -33.25
+      ],
+      "mass_matrix_kg_m2": [
+        [
+          0.024615765856705586,
+          -0.00935480265177124
+        ],
+        [
+          -0.00935480265177124,
+          0.02758960044862254
+        ]
+      ],
+      "mass_matrix_eigenvalues": [
+        0.016630447107325738,
+        0.03557491919800239
+      ],
+      "mass_matrix_symmetric_error": 0.0,
+      "gravity_generalized_torque_nm": [
+        -0.8112025876244731,
+        -0.8944168319355563
+      ],
+      "hip_chain_mass_kg": 1.19723859,
+      "dynamics_test_qdd_rad_s2": [
+        1.2,
+        -0.8
+      ],
+      "dynamics_test_tau_nm": [
+        -0.7741798264750094,
+        -0.9277142754765798
+      ],
+      "dynamics_recovered_qdd_rad_s2": [
+        1.1999999999999997,
+        -0.7999999999999989
+      ],
+      "dynamics_residual_nm": [
+        0.0,
+        0.0
+      ],
+      "static_force_plus_gravity_tau_nm": [
+        4.438797412375527,
+        -34.14441683193556
+      ],
+      "power_identity_error": 0.0
+    }
+  },
+  "wheel_actuators": [
+    {
+      "joint": "l_wheel_Joint",
+      "effort_limit_nm": 7.8,
+      "longitudinal_force_at_radius_n": 115.55555555555554
+    },
+    {
+      "joint": "r_wheel_Joint",
+      "effort_limit_nm": 7.8,
+      "longitudinal_force_at_radius_n": 115.55555555555554
+    }
+  ]
+}

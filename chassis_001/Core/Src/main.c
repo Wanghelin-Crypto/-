@@ -36,6 +36,7 @@
 #include "BMI088Middleware.h"
 #include "can_bsp.h"
 #include "BSP_Buzzer.h"
+#include "external_imu_uart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -114,17 +115,27 @@ int main(void)
   MX_ADC1_Init();
   MX_TIM12_Init();
   MX_USART10_UART_Init();
+#if EXTERNAL_IMU_ENABLED
+  MX_UART7_Init();
+  (void)ExternalIMU_UART_Start();
+#endif
   /* USER CODE BEGIN 2 */
 	DWT_Init(480);
   BSP_Buzzer_Init();
   
     /* BMI088��ʼ�� *///֮ǰ�Ѿ��Խ��ٶȺͼ��ٶȵ���ƮУ׼���ˣ�����֮���ϵ�Ͳ���ҪУ׼�����Ӳ���豸����������Ҫ����У׼��
+#if !EXTERNAL_IMU_ENABLED
   while (BMI088_init(&hspi2, 0) != BMI088_NO_ERROR)
 	{
 	  ;
 	}
+#endif
 	Power_OUT1_ON;//imu��ʼ����ɣ��ɿص�Դ�򿪣�led����
 	Power_OUT2_ON;
+  HAL_Delay(500);
+#if EXTERNAL_IMU_ENABLED
+  (void)ExternalIMU_UART_ConfigureHI91_100Hz();
+#endif
 	
   FDCAN1_Config();//can��������ʼ��
 	FDCAN2_Config();

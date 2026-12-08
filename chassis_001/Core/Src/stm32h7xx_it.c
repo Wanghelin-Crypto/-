@@ -68,6 +68,7 @@ extern DMA_HandleTypeDef hdma_usart10_tx;
 extern UART_HandleTypeDef huart5;
 extern UART_HandleTypeDef huart1;
 extern UART_HandleTypeDef huart10;
+extern UART_HandleTypeDef huart7;
 extern TIM_HandleTypeDef htim2;
 
 /* USER CODE BEGIN EV */
@@ -352,6 +353,14 @@ void USART10_IRQHandler(void)
   /* USER CODE BEGIN USART10_IRQn 1 */
 
   /* USER CODE END USART10_IRQn 1 */
+}
+
+/**
+  * @brief This function handles UART7 global interrupt.
+  */
+void UART7_IRQHandler(void)
+{
+  HAL_UART_IRQHandler(&huart7);
 }
 
 /**

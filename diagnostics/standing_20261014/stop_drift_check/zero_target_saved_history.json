@@ -1,0 +1,31 @@
+{
+  "source": "emberprobe-live-20261014-004021.csv",
+  "rows": 195,
+  "time_utc": [
+    "2026-10-13T16:39:22.250000+00:00",
+    "2026-10-13T16:40:15.119000+00:00"
+  ],
+  "enabled_rows": 166,
+  "v_set_all_zero": true,
+  "v_filter_enabled_range_mps": [
+    -0.0493876636028289,
+    0.0677927210927009
+  ],
+  "speed_pid_enabled_range": [
+    -0.1683776825666427,
+    0.1097879707813263
+  ],
+  "speed_pid_linear_fit_vs_v_filter": {
+    "slope": -2.40802211301385,
+    "intercept": -0.0019152499875576532,
+    "correlation": -0.9839035878912432,
+    "rmse": 0.010367122976048106
+  },
+  "largest_sample_gap_s": 6.311,
+  "gaps_over_1s": 4,
+  "limitations": [
+    "v_set is zero throughout; there is no forward/reverse release edge.",
+    "The capture has no x_filter, chassis_motion_active, left wheel speed, or actual motor current.",
+    "Several acquisition gaps exceed one second; this is not a continuous stop transient."
+  ]
+}

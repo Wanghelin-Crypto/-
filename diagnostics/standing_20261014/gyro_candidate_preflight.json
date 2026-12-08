@@ -1,0 +1,19 @@
+{
+  "ready": true,
+  "elf": "E:/ROBOMASTER/轮腿步兵代码/chassis_001/MDK-ARM/CtrlBoard-H7_IMU.elf",
+  "elfSha256": "d6a129c1e7ae5e2fbfc5cf5674c32b80041c6b9a8ebed9ff68be79c47bde638c",
+  "elfMtimeUtc": "2026-10-13T17:46:51.267Z",
+  "target": "stm32h7x.cfg",
+  "probe": "cmsis-dap.cfg",
+  "probeSerial": "3D836041B355",
+  "transport": "auto",
+  "adapterSpeedKhz": 0,
+  "openocd": "C:\\CLionToolchains\\openOCD-20231002-0.12.0\\bin\\openocd.exe",
+  "openocdVersion": "0.12.0",
+  "openocdCompatible": true,
+  "diagnostics": [],
+  "notes": [],
+  "sources": {"elf":"config","target":"config","probe":"config","openocd":"config","probeSerial":"inventory","adapterSpeedKhz":"config","transport":"script-default"},
+  "flashAuthorization": {"authorized":false,"confirmationRequired":true,"confirmationId":"b4c7cc4a361a7dae69cab7ed7609a5af","expiresAt":"2026-10-13T17:53:33.682Z","choices":["once","deny"]},
+  "sampling": {"running":false,"intentEnabled":false,"mode":"stopped"}
+}

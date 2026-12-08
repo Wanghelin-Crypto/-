@@ -21,7 +21,7 @@ def model(length, mass):
     Acceleration order [theta_ddot, x_ddot, phi_ddot]. Each MATLAB force
     balance is rearranged into H*q_ddot = G*q + U*[T,Tp]. No mass halving.
     """
-    radius, wheel_mass, leg_mass, body_offset = .068, .566, 1.258, .05
+    radius, wheel_mass, leg_mass, body_offset = .0675, .566, 1.258, .05
     lower = length / 2.
     iw = .5 * wheel_mass * radius**2
     ip = leg_mass * (length**2 + .06**2) / 12.
@@ -88,7 +88,6 @@ def validate(mass, coefficients, lengths):
         # Additional sensitivity check, not a complete firmware simulation.
         # Assume the existing encoder signs yield hip x/v from observe_task.c.
         conversion = np.eye(6)
-        conversion[2, 2] = conversion[3, 3] = .065/.068
         conversion[2, 0] = conversion[3, 1] = length
         for power in [.6, .8, 1.]:
             scale = np.diag([1., 1., power, 2.5*power, 1., 1.])

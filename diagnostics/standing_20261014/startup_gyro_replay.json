@@ -1,0 +1,45 @@
+{
+  "limitation": "3 ms gyro samples held for three nominal 1 ms updates. Missing intermediate IMU samples; right task gain approximated by paired mean length. Other state trajectories fixed. Torque differences are gyro-term differences only, before saturation and low-support suppression. No prediction of physical rocking reduction.",
+  "options": {
+    "0.0001": {
+      "steady_gain": 0.03112672920173694,
+      "tau_ms": 31.62409412405637,
+      "best_shift_ms": 27,
+      "rms_error_to_raw": 0.4589253195876207,
+      "delta_wheel_gyro_term_Nm": {
+        "min": -0.08601661840439119,
+        "max": 0.06339113435636398,
+        "mean": -0.0008053192255764574,
+        "sd": 0.023621855120557613
+      },
+      "delta_hip_gyro_term_Nm": {
+        "min": -0.11093055328903223,
+        "max": 0.08844901686649032,
+        "mean": 5.3105499422850515e-05,
+        "sd": 0.030497317713207656
+      },
+      "late_sample_difference_sd_rad_s": 0.009705466464625737
+    },
+    "0.001": {
+      "steady_gain": 0.09512492197250391,
+      "tau_ms": 10.004163719064373,
+      "best_shift_ms": 6,
+      "rms_error_to_raw": 0.1636423037847093,
+      "delta_wheel_gyro_term_Nm": {
+        "min": -1.7073361597289942,
+        "max": 1.3833074355910304,
+        "mean": -0.02364321725557791,
+        "sd": 0.5134716475709628
+      },
+      "delta_hip_gyro_term_Nm": {
+        "min": -2.2245011382912603,
+        "max": 1.939867340735521,
+        "mean": -0.012753675369361901,
+        "sd": 0.6880862125217534
+      },
+      "late_sample_difference_sd_rad_s": 0.009475536994802185
+    }
+  },
+  "baseline_replay_rms_error_to_recorded": 0.015391916886549842,
+  "recorded_best_shift_ms": 27
+}

@@ -1,0 +1,18 @@
+{
+  "operation": "program-verify-reset",
+  "elf": "E:/ROBOMASTER/轮腿步兵代码/chassis_001/MDK-ARM/CtrlBoard-H7_IMU.elf",
+  "elfSha256": "aed1cb568708060694864813edd152e17dbfe6a67d5e29ddb38528baf40f3324",
+  "target": "stm32h7x.cfg",
+  "probe": "cmsis-dap.cfg",
+  "probeSerial": "3D836041B355",
+  "transport": "auto",
+  "configuredAdapterSpeedKhz": 0,
+  "reportedClockKhz": 1800,
+  "openocd": "C:/CLionToolchains/openOCD-20231002-0.12.0/bin/openocd.exe",
+  "openocdVersion": "0.12.0",
+  "verified": true,
+  "exitCode": 0,
+  "stages": ["Programming Started", "Programming Finished", "Verify Started", "Verified OK", "Resetting Target", "shutdown command invoked"],
+  "openocdNotes": ["Device: STM32H72x/73x", "flash size probed value 1024k", "Adding extra erase range, 0x0801a560 .. 0x0801ffff"],
+  "scope": "Programming and verification succeeded; physical rocking has not yet been tested."
+}

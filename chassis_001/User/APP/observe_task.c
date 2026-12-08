@@ -95,8 +95,26 @@ void Chassis_VelocityFeedback_Update(chassis_t *chassis, float wheel_velocity,
 
 void Chassis_PositionHold_Update(chassis_t *chassis, float body_velocity, float dt)
 {
+    static uint8_t was_motion_active;
+    static uint16_t quiet_ticks_after_capture;
+    static uint8_t push_integration_armed;
     uint32_t irq = __get_PRIMASK();
     __disable_irq();
+    /* A motion command owns the position reference.  When the command is
+     * released, discard the displacement accumulated during that gesture;
+     * carrying it into the stationary controller makes the wheels keep
+     * driving after the operator has stopped.  The reference is reacquired
+     * below after the pose has been quiet for the normal 150 ms guard. */
+    if (!chassis_motion_active && was_motion_active) {
+        chassis_observer_debug.hold_stable_ticks = 0u;
+        chassis_observer_debug.hold_quiet_ticks = 0u;
+        chassis_observer_debug.position_hold_active = 0u;
+        chassis_observer_debug.hold_push_armed = 0u;
+        quiet_ticks_after_capture = 0u;
+        push_integration_armed = 0u;
+        chassis->x_filter = chassis->x_set = 0.0f;
+    }
+    was_motion_active = chassis_motion_active ? 1u : 0u;
     /* x_filter is displacement from the most recent stationary reference.
      * Its existing sign and wheel-velocity source match the LQR -x term.
      * Folded/airborne wheel motion cannot establish a ground reference. */
@@ -104,7 +122,11 @@ void Chassis_PositionHold_Update(chassis_t *chassis, float body_velocity, float 
         chassis_motion_active || chassis->jump_flag || step_flag ||
         chassis->left_liftoff_flag || chassis->right_liftoff_flag) {
         chassis_observer_debug.hold_stable_ticks = 0u;
+        chassis_observer_debug.hold_quiet_ticks = 0u;
         chassis_observer_debug.position_hold_active = 0u;
+        chassis_observer_debug.hold_push_armed = 0u;
+        quiet_ticks_after_capture = 0u;
+        push_integration_armed = 0u;
         chassis->x_filter = chassis->x_set = 0.0f;
     } else {
         if (!chassis_observer_debug.position_hold_active) {
@@ -127,14 +149,42 @@ void Chassis_PositionHold_Update(chassis_t *chassis, float body_velocity, float 
             } else {
                 chassis_observer_debug.hold_stable_ticks = 0u;
             }
-            /* Capture once after stand-up. Subsequent pushes/rocking must
-             * keep the same reference rather than clearing real displacement. */
-            chassis->x_filter = chassis->x_set = 0.0f;
-            if (chassis_observer_debug.hold_stable_ticks >= 50u)
+            if (chassis_observer_debug.hold_stable_ticks >= 50u) {
                 chassis_observer_debug.position_hold_active = 1u;
-        } else if (isfinite(body_velocity) && isfinite(dt) && dt > 0.0f) {
-            if (!isfinite(chassis->x_filter)) chassis->x_filter = 0.0f;
-            chassis->x_filter += body_velocity * dt;
+                /* The first quiet window only captures the reference. */
+                quiet_ticks_after_capture = 0u;
+                push_integration_armed = 0u;
+            }
+        }
+        /* Do not integrate the braking transient before the stationary
+         * reference has been acquired. The startup trace showed residual
+         * speed above 0.25 m/s immediately after this capture, which was
+         * previously written into x_filter and then fed back by LQR.
+         * Require a second quiet window before treating fast motion as an
+         * external push. */
+        if (chassis_observer_debug.position_hold_active) {
+            if (!push_integration_armed) {
+                if (isfinite(body_velocity) && fabsf(body_velocity) < 0.25f &&
+                    isfinite(chassis->v_set) && fabsf(chassis->v_set) < 0.01f) {
+                    if (quiet_ticks_after_capture < 50u) ++quiet_ticks_after_capture;
+                } else {
+                    quiet_ticks_after_capture = 0u;
+                }
+                if (quiet_ticks_after_capture >= 50u)
+                    push_integration_armed = 1u;
+            } else if (isfinite(body_velocity) && fabsf(body_velocity) >= 0.25f &&
+                       isfinite(dt) && dt > 0.0f) {
+                if (!isfinite(chassis->x_filter)) chassis->x_filter = 0.0f;
+                chassis->x_filter += body_velocity * dt;
+            }
+            chassis_observer_debug.hold_quiet_ticks = quiet_ticks_after_capture;
+            chassis_observer_debug.hold_push_armed = push_integration_armed;
+        } else {
+            quiet_ticks_after_capture = 0u;
+            push_integration_armed = 0u;
+            chassis_observer_debug.hold_quiet_ticks = 0u;
+            chassis_observer_debug.hold_push_armed = 0u;
+            chassis->x_filter = chassis->x_set = 0.0f;
         }
     }
     __set_PRIMASK(irq);
@@ -161,10 +211,10 @@ void 	Observe_task(void)
   while(1)
 	{
     wr= chassis_move.wheel_motor[0].para.Speed_rads+INS.Gyro[0]-right.d_alpha;//右边驱动轮转子相对大地角速度，这里定义的是顺时针为正
-		vrb=wr*0.065f-right.L0*right.d_theta*arm_cos_f32(right.theta)-right.d_L0*arm_sin_f32(right.theta);//机体b系的速度
+		vrb=wr*0.0675f-right.L0*right.d_theta*arm_cos_f32(right.theta)-right.d_L0*arm_sin_f32(right.theta);//机体b系的速度
 		
 		wl= chassis_move.wheel_motor[1].para.Speed_rads-INS.Gyro[0]+left.d_alpha;//左边驱动轮转子相对大地角速度，这里定义的是顺时针为正
-		vlb=wl*0.065f+left.L0*left.d_theta*arm_cos_f32(left.theta)+left.d_L0*arm_sin_f32(left.theta);//机体b系的速度
+		vlb=wl*0.0675f+left.L0*left.d_theta*arm_cos_f32(left.theta)+left.d_L0*arm_sin_f32(left.theta);//机体b系的速度
 		
 		aver_v=(vrb-vlb)/2.0f;//取平均
     chassis_observer_debug.forward_acceleration = Chassis_ForwardAcceleration(&INS);
@@ -179,7 +229,7 @@ void 	Observe_task(void)
     chassis_move.x_filter_test=chassis_move.x_filter_test+chassis_move.v_filter_test*((float)OBSERVE_TIME/1000.0f);
 
 	//如果想直接用轮子速度，不做融合的话可以这样
-	//chassis_move.v_filter_test=(chassis_move.wheel_motor[0].para.Speed_rads-chassis_move.wheel_motor[1].para.Speed_rads)*(0.068f)/2.0f;//0.068是轮子半径，电机反馈的是角速度，乘半径后得到线速度，数学模型中定义的是轮子顺时针为正，所以要乘个负号
+	//chassis_move.v_filter_test=(chassis_move.wheel_motor[0].para.Speed_rads-chassis_move.wheel_motor[1].para.Speed_rads)*(0.0675f)/2.0f;//轮子半径，电机反馈角速度乘半径得到线速度
 
 		osDelay(OBSERVE_TIME);
 	}

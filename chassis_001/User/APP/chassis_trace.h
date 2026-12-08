@@ -34,6 +34,29 @@ typedef struct {
 
 extern chassis_roll_debug_t chassis_roll_debug;
 
+/* Individual symbols are easier to add directly in ELF watch lists. */
+#define CHASSIS_LQR_CHANNELS(side) \
+    extern volatile float lqr_##side##_wheel_theta; \
+    extern volatile float lqr_##side##_wheel_theta_rate; \
+    extern volatile float lqr_##side##_wheel_position; \
+    extern volatile float lqr_##side##_wheel_speed_pid; \
+    extern volatile float lqr_##side##_wheel_pitch; \
+    extern volatile float lqr_##side##_wheel_pitch_rate; \
+    extern volatile float lqr_##side##_wheel_sum; \
+    extern volatile float lqr_##side##_hip_theta; \
+    extern volatile float lqr_##side##_hip_theta_rate; \
+    extern volatile float lqr_##side##_hip_position; \
+    extern volatile float lqr_##side##_hip_speed_pid; \
+    extern volatile float lqr_##side##_hip_pitch; \
+    extern volatile float lqr_##side##_hip_pitch_rate; \
+    extern volatile float lqr_##side##_hip_sum; \
+    extern volatile uint32_t lqr_##side##_tick_ms; \
+    extern volatile uint8_t lqr_##side##_active
+
+CHASSIS_LQR_CHANNELS(right);
+CHASSIS_LQR_CHANNELS(left);
+#undef CHASSIS_LQR_CHANNELS
+
 typedef struct {
     uint32_t magic, version, sample_bytes, capacity;
     uint32_t epoch, active, head, count, total;

@@ -1,0 +1,10 @@
+{
+  "operation": "read-only terminal metadata confirmation after all trace chunks were saved",
+  "source": "temporary-probe",
+  "timestamp": 1791913481955,
+  "elf_sha256": "aed1cb568708060694864813edd152e17dbfe6a67d5e29ddb38528baf40f3324",
+  "chassis_move.start_flag": 0,
+  "right": {"epoch": 3, "active": 0, "head": 480, "count": 480, "total": 480, "update_seq": 24572, "stop_tick_ms": 1227509},
+  "left": {"epoch": 3, "active": 0, "head": 480, "count": 480, "total": 480, "update_seq": 24572},
+  "matches_initial_metadata": true
+}

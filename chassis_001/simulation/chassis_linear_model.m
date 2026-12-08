@@ -7,7 +7,7 @@ if nargin < 2
 end
 validateattributes(leg_length, {'numeric'}, {'real','finite','scalar','positive'});
 validateattributes(M1, {'numeric'}, {'real','finite','scalar','positive'});
-R1 = 0.068; mw1 = 0.566; mp1 = 1.258; l1 = 0.05;
+R1 = 0.0675; mw1 = 0.566; mp1 = 1.258; l1 = 0.05;
 L1 = leg_length / 2;
 Iw1 = 0.5 * mw1 * R1^2;
 Ip1 = mp1 * (leg_length^2 + 0.06^2) / 12;

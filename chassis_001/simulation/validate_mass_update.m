@@ -45,7 +45,8 @@ for length_value = lengths
     Ad = Z(1:6,1:6); Bd = Z(1:6,7:8);
     worst_radius = max(worst_radius,max(abs(eig(Ad-Bd*Kc))));
     % Sensitivity check assumes the existing observer encoder signs.
-    S = eye(6); S(3,3)=0.065/0.068; S(4,4)=0.065/0.068;
+    % Model and observer both use the measured 0.0675 m radius.
+    S = eye(6);
     S(3,1)=length_value; S(4,2)=length_value;
     for power = [0.6 0.8 1.0]
         Ko = Kc*diag([1 1 power 2.5*power 1 1])*S;

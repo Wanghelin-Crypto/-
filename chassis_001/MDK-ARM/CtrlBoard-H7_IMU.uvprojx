@@ -1171,6 +1171,16 @@
               <FilePath>..\User\Devices\BMI088\BMI088Middleware.c</FilePath>
             </File>
             <File>
+              <FileName>hipnuc_data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Devices\HiPNUC\hipnuc_data.c</FilePath>
+            </File>
+            <File>
+              <FileName>hipnuc_decoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\Devices\HiPNUC\hipnuc_decoder.c</FilePath>
+            </File>
+            <File>
               <FileName>dm4310_drv.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\Devices\DM_Motor\dm4310_drv.c</FilePath>
@@ -1900,6 +1910,11 @@
               <FilePath>..\User\APP\dr16_task.c</FilePath>
             </File>
             <File>
+              <FileName>external_imu_uart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\APP\external_imu_uart.c</FilePath>
+            </File>
+            <File>
               <FileName>Interaction_task.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\APP\Interaction_task.c</FilePath>
@@ -1938,6 +1953,11 @@
               <FileName>Client_UI_Backend_JL.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\APP\Client_UI_Backend_JL.c</FilePath>
+            </File>
+            <File>
+              <FileName>dial2006_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\APP\dial2006_task.c</FilePath>
             </File>
           </Files>
         </Group>

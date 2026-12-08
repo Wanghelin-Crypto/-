@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="open_chain_wheel_leg_from_urdf">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="false" />
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" />
+  <default>
+    <joint damping="0.08" armature="0.001" />
+    <geom solref="0.004 1" solimp="0.95 0.99 0.001" />
+  </default>
+  <worldbody>
+    <geom name="ground" type="plane" size="5 5 0.1" pos="0 0 0" rgba="0.28 0.31 0.33 1" friction="1.0 0.01 0.001" condim="4" />
+    <body name="base_link" pos="0 0 0.2175">
+      <freejoint name="base_free" />
+      <inertial pos="-0.0013228 -0.014854 0.0052025" mass="20.07519365" fullinertia="0.526406942636 0.528837811279 0.559995741227 0.00251324371455 -0.00241832851171 -0.00405016846371" />
+      <geom name="base_link_collision_0" type="box" size="0.274080038071 0.127499994636 0.223169032037" pos="0.00131765007973 -0.0177498012781 0.0693309679627" euler="0 0 0" rgba="0.45 0.48 0.52 1" friction="0.8 0.01 0.001" condim="4" />
+      <body name="lf0_Link" pos="0 0.15825 0" euler="0 0 0">
+        <joint name="lf0_joint" type="hinge" axis="0 -1 0" limited="true" range="-3.14159265359 3.14159265359" />
+        <inertial pos="-0.08625643 0.00451844 0.00582884" mass="0.576654900308626" fullinertia="0.00067566 0.00436241 0.00373951 0.00012998 0.00061412 -2.536e-05" />
+        <geom name="lf0_Link_collision_0" type="box" size="0.170749761598 0.0719442396051 0.0177054426409" pos="-0.0830207303895 0.00481915489909 0.0106638334879" euler="-1.57248227507 0.146198946456 -0.0544253595601" rgba="0.45 0.48 0.52 1" friction="0.8 0.01 0.001" condim="4" />
+        <body name="lf1_Link" pos="-0.2 0.0255 0" euler="0 0 0">
+          <joint name="lf1_Joint" type="hinge" axis="0 -1 0" limited="true" range="-1.1 0.63" />
+          <inertial pos="0.08647865 -0.006 -0.0612087" mass="0.29043797" fullinertia="0.00119872 0.00288 0.00168825 0 0.0013095 0" />
+          <geom name="lf1_Link_collision_0" type="box" size="0.181556543955 0.03791810377 0.00604244976314" pos="0.0869196793478 -0.00600359505671 -0.0562990943043" euler="1.57051908116 0.671998547021 0.000263647467473" rgba="0.45 0.48 0.52 1" friction="0.8 0.01 0.001" condim="4" />
+          <body name="l_wheel_Link" pos="0.2 0.03145 -0.15" euler="0 0 0">
+            <joint name="l_wheel_Joint" type="hinge" axis="0 -1 0" limited="true" range="-3.14159265359 3.14159265359" />
+            <inertial pos="-8.051e-05 -0.01767315 -5.572e-05" mass="0.33014572" fullinertia="0.00042574 0.00079928 0.00042554 -2.8e-07 3e-07 -2e-07" />
+            <geom name="l_wheel_Link_collision_0" type="cylinder" size="0.0675 0.00683117523789" pos="-0.0012328027766 -0.0179401350651 0.000511784106493" euler="1.57079632679 0 0" rgba="0.15 0.16 0.18 1" friction="1.0 0.01 0.001" condim="4" />
+          </body>
+        </body>
+      </body>
+      <body name="rf0_Link" pos="0 -0.19875 0" euler="0 0 0">
+        <joint name="rf0_Joint" type="hinge" axis="0 -1 0" limited="true" range="-3.14159265359 3.14159265359" />
+        <inertial pos="-0.0862710890983 -0.00547621057031 0.00591616574626" mass="0.5766549" fullinertia="0.0006665 0.00436036 0.00372896 -3.62e-05 0.00060897 -3.89e-06" />
+        <geom name="rf0_Link_collision_0" type="box" size="0.169983949305 0.0727884482323 0.0191059378948" pos="-0.0830571519728 -0.00388799132856 0.0100947804617" euler="1.526586958 0.136032554208 0.0294358262863" rgba="0.45 0.48 0.52 1" friction="0.8 0.01 0.001" condim="4" />
+        <body name="rf1_Link" pos="-0.2 -0.027 0" euler="0 0 0">
+          <joint name="rf1_Joint" type="hinge" axis="0 1 0" limited="true" range="-1 0.63" />
+          <inertial pos="0.08647865 0.006 -0.0612087" mass="0.29043797" fullinertia="0.00119872 0.00288 0.00168825 0 0.0013095 0" />
+          <geom name="rf1_Link_collision_0" type="box" size="0.181556543953 0.0379181037935 0.00604244980907" pos="0.0869196793501 0.00599640499515 -0.0562990943038" euler="1.57051908133 0.671998546868 0.000263647458938" rgba="0.45 0.48 0.52 1" friction="0.8 0.01 0.001" condim="4" />
+          <body name="r_wheel_Link" pos="0.2 -0.02155 -0.15" euler="0 0 0">
+            <joint name="r_wheel_Joint" type="hinge" axis="0 1 0" limited="true" range="-3.14159265359 3.14159265359" />
+            <inertial pos="8.53e-05 0.00777315 -4.807e-05" mass="0.33014572" fullinertia="0.0004258 0.00079928 0.00042548 -3e-07 -2.8e-07 1.7e-07" />
+            <geom name="r_wheel_Link_collision_0" type="cylinder" size="0.0675 0.00642282381654" pos="0.0010528601706 0.00851806835271 0.000867117196321" euler="1.57079632679 0 0" rgba="0.15 0.16 0.18 1" friction="1.0 0.01 0.001" condim="4" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="lf0_joint_motor" joint="lf0_joint" gear="1" ctrllimited="true" ctrlrange="-40 40" />
+    <motor name="lf1_Joint_motor" joint="lf1_Joint" gear="1" ctrllimited="true" ctrlrange="-40 40" />
+    <motor name="l_wheel_Joint_motor" joint="l_wheel_Joint" gear="1" ctrllimited="true" ctrlrange="-7.8 7.8" />
+    <motor name="rf0_Joint_motor" joint="rf0_Joint" gear="1" ctrllimited="true" ctrlrange="-40 40" />
+    <motor name="rf1_Joint_motor" joint="rf1_Joint" gear="1" ctrllimited="true" ctrlrange="-40 40" />
+    <motor name="r_wheel_Joint_motor" joint="r_wheel_Joint" gear="1" ctrllimited="true" ctrlrange="-7.8 7.8" />
+  </actuator>
+</mujoco>

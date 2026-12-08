@@ -6,6 +6,8 @@
 #include "can_bsp.h"
 #include "bsp_buzzer.h"
 #include "debug_task.h"
+#include "external_imu_uart.h"
+extern INS_t INS;
 #include <string.h>
 #include <math.h>
 
@@ -74,6 +76,8 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *uart, uint16_t size)
             DR16.SW2 = (p[5] >> 4) & 3U;
         }
         receive_start(uart, rx_buff, sizeof(rx_buff));
+    } else if (uart->Instance == UART7) {
+        ExternalIMU_UART_RxEventCallback(uart, size);
     }
 }
 
@@ -84,6 +88,8 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart)
         receive_start(uart, rx_buff, sizeof(rx_buff));
     } else if (uart->Instance == USART10) {
         receive_start(uart, Referee_buf, sizeof(Referee_buf));
+    } else if (uart->Instance == UART7) {
+        ExternalIMU_UART_ErrorCallback(uart);
     }
 }
 
@@ -243,6 +249,13 @@ void Chassis_Command_Update(void)
         command_stop(CHASSIS_STOP_REMOTE_DISABLED);
         return;
     }
+#if EXTERNAL_IMU_ENABLED
+    if (!INS.ins_flag || !ExternalIMU_UART_IsHealthy()) {
+        stop_seen = 0;
+        command_stop(CHASSIS_STOP_NOT_READY);
+        return;
+    }
+#endif
     if (command_joint_unready_mask(now)) {
         stop_seen = 0;
         command_stop(CHASSIS_STOP_JOINT_NOT_READY);

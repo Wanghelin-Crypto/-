@@ -1,0 +1,170 @@
+{
+  "type": "sample",
+  "source": "temporary-probe",
+  "elf": {
+    "path": "e:/ROBOMASTER/轮腿步兵代码/chassis_001/MDK-ARM/CtrlBoard-H7_IMU.elf",
+    "mtimeMs": 1791913611266.6223,
+    "size": 2331300,
+    "sha256": "d6a129c1e7ae5e2fbfc5cf5674c32b80041c6b9a8ebed9ff68be79c47bde638c",
+    "machine": 40,
+    "elfClass": 1,
+    "encoding": 1
+  },
+  "timestamp": 1791914414654,
+  "values": {
+    "chassis_move.start_flag": {
+      "requestedName": "chassis_move.start_flag",
+      "value": 0,
+      "valueText": null,
+      "type": "u8",
+      "address": "0x24008C30"
+    },
+    "chassis_move.recover_flag": {
+      "requestedName": "chassis_move.recover_flag",
+      "value": 0,
+      "valueText": null,
+      "type": "u8",
+      "address": "0x24008C33"
+    },
+    "FKfilter_PitchGyro.q": {
+      "requestedName": "FKfilter_PitchGyro.q",
+      "value": 0.0010000000474974513,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x2400883C"
+    },
+    "FKfilter_PitchGyro.r": {
+      "requestedName": "FKfilter_PitchGyro.r",
+      "value": 0.10000000149011612,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x24008840"
+    },
+    "FKfilter_PitchGyro.k": {
+      "requestedName": "FKfilter_PitchGyro.k",
+      "value": 0.09512493759393692,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x2400884C"
+    },
+    "chassis_trace_right.epoch": {
+      "requestedName": "chassis_trace_right.epoch",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x24008EF8"
+    },
+    "chassis_trace_right.active": {
+      "requestedName": "chassis_trace_right.active",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x24008EFC"
+    },
+    "chassis_trace_right.head": {
+      "requestedName": "chassis_trace_right.head",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x24008F00"
+    },
+    "chassis_trace_right.count": {
+      "requestedName": "chassis_trace_right.count",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x24008F04"
+    },
+    "chassis_trace_right.total": {
+      "requestedName": "chassis_trace_right.total",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x24008F08"
+    },
+    "chassis_trace_right.update_seq": {
+      "requestedName": "chassis_trace_right.update_seq",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x24008F1C"
+    },
+    "chassis_trace_left.epoch": {
+      "requestedName": "chassis_trace_left.epoch",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x2401A848"
+    },
+    "chassis_trace_left.active": {
+      "requestedName": "chassis_trace_left.active",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x2401A84C"
+    },
+    "chassis_trace_left.head": {
+      "requestedName": "chassis_trace_left.head",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x2401A850"
+    },
+    "chassis_trace_left.count": {
+      "requestedName": "chassis_trace_left.count",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x2401A854"
+    },
+    "chassis_trace_left.total": {
+      "requestedName": "chassis_trace_left.total",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x2401A858"
+    },
+    "chassis_trace_left.update_seq": {
+      "requestedName": "chassis_trace_left.update_seq",
+      "value": 0,
+      "valueText": null,
+      "type": "u32",
+      "address": "0x2401A86C"
+    },
+    "chassis_move.wheel_motor[0].wheel_T": {
+      "requestedName": "chassis_move.wheel_motor[0].wheel_T",
+      "value": 0,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x24008B60"
+    },
+    "chassis_move.wheel_motor[1].wheel_T": {
+      "requestedName": "chassis_move.wheel_motor[1].wheel_T",
+      "value": 0,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x24008B88"
+    },
+    "chassis_move.v_set": {
+      "requestedName": "chassis_move.v_set",
+      "value": 0,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x24008BAC"
+    },
+    "INS.Gyro[0]": {
+      "requestedName": "INS.Gyro[0]",
+      "value": 0.013464587740600109,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x240086FC"
+    },
+    "INS.FilterPitchGyro": {
+      "requestedName": "INS.FilterPitchGyro",
+      "value": 0.006753430236130953,
+      "valueText": null,
+      "type": "f32",
+      "address": "0x24008778"
+    }
+  }
+}

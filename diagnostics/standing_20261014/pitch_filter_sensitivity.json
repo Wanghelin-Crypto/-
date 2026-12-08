@@ -1,0 +1,91 @@
+{
+  "steady_k_from_source": 0.03112672920173694,
+  "filter_tau_s_at_1kHz": 0.03162409412405637,
+  "limitation": "Fixed length linear sensitivity only; excludes contact, recovery, sensor noise, nonlinear torque limits and timing jitter. Control model is not a hardware root-cause proof. Pitch filter held unchanged.",
+  "results": [
+    {
+      "gyro_tau_s": 0.03162409412405637,
+      "pitch_tau_s": 0.03162409412405637,
+      "worst_radius": 0.9991857482418931,
+      "unstable_cases": 0,
+      "total_cases": 111,
+      "nominal": [
+        {
+          "power": 0.6,
+          "radius": 0.9990827589011106
+        },
+        {
+          "power": 0.8,
+          "radius": 0.9991289790384493
+        },
+        {
+          "power": 1.0,
+          "radius": 0.9991524742462906
+        }
+      ]
+    },
+    {
+      "gyro_tau_s": 0.01,
+      "pitch_tau_s": 0.03162409412405637,
+      "worst_radius": 0.999185747468247,
+      "unstable_cases": 0,
+      "total_cases": 111,
+      "nominal": [
+        {
+          "power": 0.6,
+          "radius": 0.9990827564559569
+        },
+        {
+          "power": 0.8,
+          "radius": 0.9991289771058347
+        },
+        {
+          "power": 1.0,
+          "radius": 0.9991524725328337
+        }
+      ]
+    },
+    {
+      "gyro_tau_s": 0.005,
+      "pitch_tau_s": 0.03162409412405637,
+      "worst_radius": 0.9991857472929083,
+      "unstable_cases": 0,
+      "total_cases": 111,
+      "nominal": [
+        {
+          "power": 0.6,
+          "radius": 0.9990827559023429
+        },
+        {
+          "power": 0.8,
+          "radius": 0.9991289766680724
+        },
+        {
+          "power": 1.0,
+          "radius": 0.9991524721446287
+        }
+      ]
+    },
+    {
+      "gyro_tau_s": 0.002,
+      "pitch_tau_s": 0.03162409412405637,
+      "worst_radius": 0.999185747193897,
+      "unstable_cases": 0,
+      "total_cases": 111,
+      "nominal": [
+        {
+          "power": 0.6,
+          "radius": 0.9990827555898237
+        },
+        {
+          "power": 0.8,
+          "radius": 0.9991289764209202
+        },
+        {
+          "power": 1.0,
+          "radius": 0.9991524719254408
+        }
+      ]
+    }
+  ]
+}

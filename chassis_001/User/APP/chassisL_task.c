@@ -19,6 +19,7 @@
 #include "VMC_calc.h"
 
 #include "INS_task.h"
+#include "external_imu_uart.h"
 #include "cmsis_os.h"
 #include "pid.h"
 
@@ -83,8 +84,16 @@ void ChassisL_task(void)
    		
 		chassisL_DetectFall();
 
+#if EXTERNAL_IMU_ENABLED
+		if (!INS.ins_flag || !ExternalIMU_UART_IsHealthy())
+			chassis_move.start_flag = 0;
+#endif
 		if(chassis_enable){
-			if(chassis_move.start_flag==1)
+			if(chassis_move.start_flag==1
+#if EXTERNAL_IMU_ENABLED
+				&& INS.ins_flag && ExternalIMU_UART_IsHealthy()
+#endif
+			)
 			{
 				mit_ctrl(&hfdcan2,chassis_move.joint_motor[3].para.id, 0.0f, 0.0f,0.0f, 0.0f,left.torque_set[0]);//left.torque_set[1]
 				osDelay(CHASSL_TIME);
@@ -237,6 +246,9 @@ void chassisL_control_loop(chassis_t *chassis,vmc_leg_t *vmcl,INS_t *ins,float *
     chassis_trace_sample_t trace;
     volatile chassis_trace_ring_t *trace_ring = chassis_trace_begin(
         CHASSIS_TRACE_LEFT, chassis->start_flag, HAL_GetTick(), &trace);
+	/* Publish a heartbeat before pose validation can return early. */
+	lqr_left_tick_ms = HAL_GetTick();
+	lqr_left_active = 0u;
 
 	if (!chassis_kinematics_update(chassis,vmcl,ins,((float)CHASSL_TIME)*3.0f/1000.0f,1u)) return;
 
@@ -261,6 +273,24 @@ void chassisL_control_loop(chassis_t *chassis,vmc_leg_t *vmcl,INS_t *ins,float *
         trace.position_target = chassis->x_set;
         trace.speed_pid = chassis->speed_pid_output;
     }
+	lqr_left_wheel_theta = LQR_K[0]*(angle_wrap(vmcl->theta,2.0f*pi)+LQR_theta_err);
+	lqr_left_wheel_theta_rate = LQR_K[1]*vmcl->d_theta;
+	lqr_left_wheel_position = LQR_K[2]*(-(chassis->x_filter + chassis_x_offset))*power_limit;
+	lqr_left_wheel_speed_pid = LQR_K[3]*chassis->speed_pid_output*power_limit;
+	lqr_left_wheel_pitch = LQR_K[4]*(chassis->myPithL-chassis_pitch_offset);
+	lqr_left_wheel_pitch_rate = LQR_K[5]*chassis->myPithGyroL;
+	lqr_left_wheel_sum = lqr_left_wheel_theta + lqr_left_wheel_theta_rate
+		+ lqr_left_wheel_position + lqr_left_wheel_speed_pid
+		+ lqr_left_wheel_pitch + lqr_left_wheel_pitch_rate;
+	lqr_left_hip_theta = LQR_K[6]*(angle_wrap(vmcl->theta,2.0f*pi)+LQR_theta_err);
+	lqr_left_hip_theta_rate = LQR_K[7]*vmcl->d_theta;
+	lqr_left_hip_position = LQR_K[8]*(-(chassis->x_filter + chassis_x_offset))*power_limit;
+	lqr_left_hip_speed_pid = LQR_K[9]*chassis->speed_pid_output*power_limit;
+	lqr_left_hip_pitch = LQR_K[10]*(chassis->myPithL-chassis_pitch_offset);
+	lqr_left_hip_pitch_rate = LQR_K[11]*chassis->myPithGyroL;
+	lqr_left_hip_sum = lqr_left_hip_theta + lqr_left_hip_theta_rate
+		+ lqr_left_hip_position + lqr_left_hip_speed_pid
+		+ lqr_left_hip_pitch + lqr_left_hip_pitch_rate;
 	chassis->wheel_motor[1].wheel_T=(LQR_K[0]*(angle_wrap(vmcl->theta,2.0f*pi)+LQR_theta_err)
 									+LQR_K[1]*(vmcl->d_theta-0.0f)
 									+LQR_K[2]*(0.0f-(chassis->x_filter + chassis_x_offset))*power_limit
@@ -281,7 +311,10 @@ void chassisL_control_loop(chassis_t *chassis,vmc_leg_t *vmcl,INS_t *ins,float *
 	chassis->wheel_motor[1].wheel_T= chassis->wheel_motor[1].wheel_T-chassis->turn_T + chassis->Spin_T;	//轮毂电机输出力矩
 
 	if (!chassis->start_flag) chassis->wheel_motor[1].wheel_T = 0.0f;
-	chassis->wheel_motor[1].wheel_T = chassis_wheel_torque_compensate(chassis->wheel_motor[1].wheel_T);
+    /* Match the right side: do not add a friction kick while balancing in
+     * place or during the first cycles after a stop command. */
+    if (chassis_motion_active)
+        chassis->wheel_motor[1].wheel_T = chassis_wheel_torque_compensate(chassis->wheel_motor[1].wheel_T);
 
 	mySaturate(&chassis->wheel_motor[1].wheel_T,-4.5f,4.5f);
 	
@@ -382,6 +415,9 @@ void chassisL_control_loop(chassis_t *chassis,vmc_leg_t *vmcl,INS_t *ins,float *
         trace.joint_1 = vmcl->torque_set[1];
         chassis_trace_commit(trace_ring, &trace);
     }
+	lqr_left_tick_ms = HAL_GetTick();
+	lqr_left_active = (uint8_t)(chassis->start_flag && !recovery_cycle &&
+		!chassis->left_liftoff_flag && !step_flag && chassis->jump_status_l != 2u);
 
 
 }

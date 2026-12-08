@@ -23,6 +23,11 @@
 #define CONTROL_YAW_RELATIVE_SIGN 1.0f
 #define CONTROL_MOUSE_YAW_SCALE  3.0f
 #define CONTROL_MOUSE_PITCH_SCALE (-3.0f)
+/* Keep the gimbal control loop independent from the chassis command link.
+ * Set to 1 when this board is also responsible for driving the chassis. */
+#ifndef CONTROL_SEND_CHASSIS_COMMANDS
+#define CONTROL_SEND_CHASSIS_COMMANDS 0
+#endif
 /* USART1 PB7 RX: standard DJI/SRP referee framing + 0x0304 keyboard input.
  * Standard A5 frames are NOT the A9 53 / 921600 video-controller protocol. */
 /* 0: keyboard/mouse carried by existing DR16; 1: USART1 A5/0304.

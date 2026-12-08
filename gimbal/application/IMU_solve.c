@@ -26,7 +26,7 @@
 
 #include "IMU_solve.h"
 #include "stdbool.h"
-#define __GYRO_BIAS_YAW  0.003096855f   
+#define __GYRO_BIAS_YAW  0  //0.003096855f   
 #define TRUE 1
 #define FALSE 0
 

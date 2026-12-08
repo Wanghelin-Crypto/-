@@ -1,0 +1,22 @@
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'E:\STM32\ARM\ARMCC\Bin'
+Build target 'CtrlBoard-H7_IMU'
+compiling chassisR_task.c...
+../User/Bsp/can_bsp.h(24): warning:  #1-D: last line of file ends without a newline
+  #endif
+../User/Devices/RM_Motor/rm3508_drv.h(42): warning:  #1-D: last line of file ends without a newline
+  #endif /* __RM3508_DRV_H__ */
+..\User\APP\debug_task.h(13): warning:  #1-D: last line of file ends without a newline
+  #endif /* __DEBUG_TASK_H */
+..\User\APP\SuperCap_task.h(53): warning:  #1-D: last line of file ends without a newline
+  #endif /* INC_SUPERCAP_H */
+..\User\APP\Referee_Protocol.h(485): warning:  #1-D: last line of file ends without a newline
+  /*********************************END OF FILE*********************************/
+..\User\APP\Referee.h(54): warning:  #1-D: last line of file ends without a newline
+  /*********************************END OF FILE*********************************/
+..\User\APP\chassisR_task.c: 6 warnings, 0 errors
+linking...
+Program Size: Code=102056 RO-data=5392 RW-data=1384 ZI-data=184016  
+FromELF: creating hex file...
+After Build - User command #1: E:\STM32\\ARM\ARMCC\bin\fromelf.exe --elf --output=CtrlBoard-H7_IMU.elf CtrlBoard-H7_IMU\CtrlBoard-H7_IMU.axf
+"CtrlBoard-H7_IMU\CtrlBoard-H7_IMU.axf" - 0 Error(s), 6 Warning(s).
+Build Time Elapsed:  00:00:06

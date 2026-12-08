@@ -31,6 +31,7 @@
                 "e:\\ROBOMASTER\\轮腿步兵代码\\chassis_001\\MDK-ARM",
                 "e:\\ROBOMASTER\\轮腿步兵代码\\chassis_001\\Core\\Src",
                 "e:\\ROBOMASTER\\轮腿步兵代码\\chassis_001\\Drivers\\STM32H7xx_HAL_Driver\\Src",
+                "e:\\ROBOMASTER\\轮腿步兵代码\\chassis_001\\User\\Devices\\HiPNUC",
                 "e:\\ROBOMASTER\\轮腿步兵代码\\chassis_001\\Drivers\\CMSIS\\DSP\\Lib\\ARM",
                 "e:\\ROBOMASTER\\轮腿步兵代码\\chassis_001\\Middlewares\\Third_Party\\FreeRTOS\\Source",
                 "e:\\ROBOMASTER\\轮腿步兵代码\\chassis_001\\Middlewares\\Third_Party\\FreeRTOS\\Source\\portable\\MemMang",

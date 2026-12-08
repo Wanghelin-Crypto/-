@@ -15,6 +15,7 @@
 	
 	
 #include "chassisR_task.h"
+#include "external_imu_uart.h"
 #include "chassis_trace.h"
 #include "fdcan.h"
 #include "cmsis_os.h"
@@ -31,20 +32,20 @@ float LQR_K_R[12]={
 
 
 //三次多项式拟合系数
-/* M1=16.85 kg; cubic fit over 0.10..0.46 m; simulation/rebuild_lqr.py. */
+/* M1=16.85 kg, R=0.0675 m; cubic fit over 0.10..0.46 m; simulation/rebuild_lqr.py. */
 float Poly_Coefficient[12][4]={
--163.500008,   226.147809,   -122.133592,   2.509563,
-2.241613,   0.327785,   -5.667670,   0.265145,
--23.831658,   28.261106,   -11.737715,   0.551095,
--35.167483,   41.891349,   -17.722055,   0.798893,
-71.982526,   -25.278502,   -31.423214,   19.256449,
-11.649567,   -7.717518,   -1.182328,   1.930483,
-841.509921,   -810.013698,   207.977265,   19.430003,
-52.997743,   -58.571124,   19.858536,   0.419499,
-17.218915,   2.454276,   -16.496962,   7.347991,
-26.181597,   2.741972,   -24.168802,   11.006243,
-1388.180907,   -1668.052217,   708.022479,   -45.264778,
-130.413052,   -161.837539,   71.969722,   -6.351375};
+-164.032938,   226.101988,   -121.656516,   2.469878,
+2.114513,   0.436407,   -5.668366,   0.263716,
+-23.886228,   28.279337,   -11.720351,   0.543548,
+-35.128106,   41.774914,   -17.636424,   0.784793,
+69.387947,   -22.497591,   -32.338557,   19.301001,
+11.381951,   -7.421106,   -1.285069,   1.935778,
+831.103831,   -798.715984,   204.267044,   19.545463,
+52.525307,   -57.957565,   19.595815,   0.431977,
+16.232504,   3.489544,   -16.826533,   7.363392,
+24.612602,   4.286976,   -24.582380,   10.992056,
+1392.574156,   -1670.325591,   707.354675,   -44.832054,
+131.038067,   -162.244537,   71.948815,   -6.306318};
 
 
 vmc_leg_t right;
@@ -311,8 +312,16 @@ void ChassisR_task(void)
    
 		chassisR_DetectFall();
 
+#if EXTERNAL_IMU_ENABLED
+		if (!INS.ins_flag || !ExternalIMU_UART_IsHealthy())
+			chassis_move.start_flag = 0;
+#endif
 		if(chassis_enable){
-			if(chassis_move.start_flag==1)
+			if(chassis_move.start_flag==1
+#if EXTERNAL_IMU_ENABLED
+				&& INS.ins_flag && ExternalIMU_UART_IsHealthy()
+#endif
+			)
 			{
 				mit_ctrl(&hfdcan1,chassis_move.joint_motor[1].para.id, 0.0f, 0.0f,0.0f, 0.0f,right.torque_set[0]);//right.torque_set[1]
 				osDelay(CHASSR_TIME);
@@ -600,7 +609,9 @@ uint8_t chassisR_RecoverFromRollover(chassis_t *chassis,vmc_leg_t *vmcr,PidTypeD
             fabsf(LegR_Swing_target) < 0.5f && fabsf(LegL_Swing_target) < 0.5f &&
             LegL_Swing_slope_flag == 2u &&
             LegR_length_target == Leg_length_min && LegL_length_target == Leg_length_min &&
-            fabsf(chassis->myPithR) < 0.3f) {
+            fabsf(chassis->myPithR) < 0.3f &&
+            isfinite(vmcr->L0) && isfinite(left.L0) &&
+            vmcr->L0 > 0.0f && left.L0 > 0.0f) {
             uint32_t irq_mask = __get_PRIMASK();
             __disable_irq();
             LegL_Swing_start_flag = 0;
@@ -609,9 +620,14 @@ uint8_t chassisR_RecoverFromRollover(chassis_t *chassis,vmc_leg_t *vmcr,PidTypeD
             chassis->v_set = 0.0f;
             chassis->x_filter = chassis->x_set = 0.0f;
             chassis->turn_set = chassis->total_yaw;
-            chassis->leg_set = 0.5f*(LegR_length_target + LegL_length_target);
-            chassis->leg_left_set = LegL_length_target;
-            chassis->leg_right_set = LegR_length_target;
+            /* The low capture command is not the measured capture height.
+             * Seeding normal balance at 0.10 m while the legs are still near
+             * 0.14 m cancels gravity support through the height P term.
+             * Start the shared normal-height ramp at the measured mean;
+             * retain the existing capture window and immediate wheel catch. */
+            chassis->leg_set = 0.5f*(vmcr->L0 + left.L0);
+            mySaturate(&chassis->leg_set, Leg_length_min, Leg_length_max);
+            chassis->leg_left_set = chassis->leg_right_set = chassis->leg_set;
             leg_target = Leg_length;
             chassis->recover_flag = 0;
             __set_PRIMASK(irq_mask);
@@ -717,6 +733,9 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
     chassis_trace_sample_t trace;
     volatile chassis_trace_ring_t *trace_ring = chassis_trace_begin(
         CHASSIS_TRACE_RIGHT, chassis->start_flag, HAL_GetTick(), &trace);
+	/* Publish a heartbeat before pose validation can return early. */
+	lqr_right_tick_ms = HAL_GetTick();
+	lqr_right_active = 0u;
 
 	if (!chassis_kinematics_update(chassis,vmcr,ins,((float)CHASSR_TIME)*3.0f/1000.0f,0u)) return;
 	for(int i=0;i<12;i++){
@@ -849,6 +868,24 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
         trace.position_target = chassis->x_set;
         trace.speed_pid = chassis->speed_pid_output;
     }
+	lqr_right_wheel_theta = -LQR_K[0]*(angle_wrap(vmcr->theta,2.0f*pi)+LQR_theta_err);
+	lqr_right_wheel_theta_rate = -LQR_K[1]*vmcr->d_theta;
+	lqr_right_wheel_position = -LQR_K[2]*(-(chassis->x_filter + chassis_x_offset))*power_limit;
+	lqr_right_wheel_speed_pid = -LQR_K[3]*chassis->speed_pid_output*power_limit;
+	lqr_right_wheel_pitch = -LQR_K[4]*(-chassis->myPithR-chassis_pitch_offset);
+	lqr_right_wheel_pitch_rate = -LQR_K[5]*(-chassis->myPithGyroR);
+	lqr_right_wheel_sum = lqr_right_wheel_theta + lqr_right_wheel_theta_rate
+		+ lqr_right_wheel_position + lqr_right_wheel_speed_pid
+		+ lqr_right_wheel_pitch + lqr_right_wheel_pitch_rate;
+	lqr_right_hip_theta = -LQR_K[6]*(angle_wrap(vmcr->theta,2.0f*pi)+LQR_theta_err);
+	lqr_right_hip_theta_rate = -LQR_K[7]*vmcr->d_theta;
+	lqr_right_hip_position = -LQR_K[8]*(-(chassis->x_filter + chassis_x_offset))*power_limit;
+	lqr_right_hip_speed_pid = -LQR_K[9]*chassis->speed_pid_output*power_limit;
+	lqr_right_hip_pitch = -LQR_K[10]*(-chassis->myPithR-chassis_pitch_offset);
+	lqr_right_hip_pitch_rate = -LQR_K[11]*(-chassis->myPithGyroR);
+	lqr_right_hip_sum = lqr_right_hip_theta + lqr_right_hip_theta_rate
+		+ lqr_right_hip_position + lqr_right_hip_speed_pid
+		+ lqr_right_hip_pitch + lqr_right_hip_pitch_rate;
 	chassis->wheel_motor[0].wheel_T=-(LQR_K[0]*(angle_wrap(vmcr->theta,2.0f*pi)+LQR_theta_err)
 									+LQR_K[1]*(vmcr->d_theta-0.0f)
 									+LQR_K[2]*(-(chassis->x_filter + chassis_x_offset)-0.0f)*power_limit
@@ -874,7 +911,11 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
 		chassis->wheel_motor[1].wheel_T = 0.0f;
 	}
 
-	chassis->wheel_motor[0].wheel_T = chassis_wheel_torque_compensate(chassis->wheel_motor[0].wheel_T);
+    /* Friction compensation is useful while translating, but its fixed
+     * offset is a disturbance to the small torques used for standing and
+     * gives the wheels a kick at the exact moment motion is released. */
+    if (chassis_motion_active)
+        chassis->wheel_motor[0].wheel_T = chassis_wheel_torque_compensate(chassis->wheel_motor[0].wheel_T);
 		
 	mySaturate(&chassis->wheel_motor[0].wheel_T,-4.5f,4.5f);	
 	
@@ -1007,6 +1048,9 @@ void chassisR_control_loop(chassis_t *chassis,vmc_leg_t *vmcr,INS_t *ins,float *
         trace.joint_1 = vmcr->torque_set[1];
         chassis_trace_commit(trace_ring, &trace);
     }
+	lqr_right_tick_ms = HAL_GetTick();
+	lqr_right_active = (uint8_t)(chassis->start_flag && !recovery_cycle &&
+		!chassis->right_liftoff_flag && !step_flag && chassis->jump_status_r != 2u);
 
 }
 
@@ -1134,6 +1178,20 @@ void jump_loop_r(chassis_t *chassis,vmc_leg_t *vmcr,PidTypeDef *leg)
 volatile chassis_trace_ring_t chassis_trace_right;
 volatile chassis_trace_ring_t chassis_trace_left;
 chassis_roll_debug_t chassis_roll_debug;
+#define DEFINE_LQR_CHANNELS(side) \
+	volatile float lqr_##side##_wheel_theta, lqr_##side##_wheel_theta_rate; \
+	volatile float lqr_##side##_wheel_position, lqr_##side##_wheel_speed_pid; \
+	volatile float lqr_##side##_wheel_pitch, lqr_##side##_wheel_pitch_rate; \
+	volatile float lqr_##side##_wheel_sum; \
+	volatile float lqr_##side##_hip_theta, lqr_##side##_hip_theta_rate; \
+	volatile float lqr_##side##_hip_position, lqr_##side##_hip_speed_pid; \
+	volatile float lqr_##side##_hip_pitch, lqr_##side##_hip_pitch_rate; \
+	volatile float lqr_##side##_hip_sum; \
+	volatile uint32_t lqr_##side##_tick_ms; \
+	volatile uint8_t lqr_##side##_active
+DEFINE_LQR_CHANNELS(right);
+DEFINE_LQR_CHANNELS(left);
+#undef DEFINE_LQR_CHANNELS
 typedef char chassis_trace_sample_is_140_bytes[
     sizeof(chassis_trace_sample_t) == 140u ? 1 : -1];
 typedef char chassis_trace_storage_below_160k[

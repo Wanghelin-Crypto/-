@@ -42,7 +42,9 @@ class INS(c.Structure):
 
 class Debug(c.Structure):
     _fields_ = [(name, c.c_float) for name in "wheel_velocity fused_velocity forward_acceleration".split()] + [
-               ("hold_stable_ticks", c.c_uint16), ("wheel_feedback_active", c.c_uint8), ("position_hold_active", c.c_uint8)]
+               ("hold_stable_ticks", c.c_uint16), ("hold_quiet_ticks", c.c_uint16),
+               ("wheel_feedback_active", c.c_uint8), ("position_hold_active", c.c_uint8),
+               ("hold_push_armed", c.c_uint8)]
 
 
 STUBS = r"""
@@ -57,7 +59,8 @@ typedef struct { float Yaw, MotionAccel_n[3]; } INS_t;
 typedef struct {
     float wheel_velocity, fused_velocity, forward_acceleration;
     uint16_t hold_stable_ticks;
-    uint8_t wheel_feedback_active, position_hold_active;
+    uint16_t hold_quiet_ticks;
+    uint8_t wheel_feedback_active, position_hold_active, hold_push_armed;
 } chassis_observer_debug_t;
 chassis_observer_debug_t chassis_observer_debug;
 vmc_leg_t right, left;
@@ -131,9 +134,13 @@ def check_native():
         assert not dbg.position_hold_active
         hold(c.byref(chassis), .1, .003)
         assert dbg.position_hold_active and chassis.x_filter == 0
-        # A push beyond the acquisition thresholds keeps the old reference.
+        # The post-capture quiet window must complete before a push is
+        # allowed to become a position error.
         chassis.myPithGyroR = 1
         right.d_theta = 2
+        for _ in range(50):
+            hold(c.byref(chassis), .1, .003)
+        assert dbg.hold_push_armed
         for _ in range(10):
             hold(c.byref(chassis), 2., .003)
         assert dbg.position_hold_active and abs(chassis.x_filter - .06) < 1e-6
@@ -184,7 +191,6 @@ def check_linear_delay():
         a, b = model.model(length, 16.85)
         ad, bd = model.discrete(a, b)
         conversion = np.eye(6)
-        conversion[2, 2] = conversion[3, 3] = .065/.068
         conversion[2, 0] = conversion[3, 1] = length
         speed_measure = conversion[3]
         for power in (.6, .8, 1.):

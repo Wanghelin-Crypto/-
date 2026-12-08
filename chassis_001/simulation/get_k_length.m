@@ -19,7 +19,7 @@ function [K, A, B] = get_k_length(leg_length, body_mass)
     syms f1 f2 f3 d_theta d_x d_phi theta0 x0 phi0 
 
 
-    R1=0.068;                         %驱动轮半径
+    R1=0.0675;                        %驱动轮半径 (m)
     L1=leg_length/2;                  %摆杆重心到驱动轮轴距离
     LM1=leg_length/2;                 %摆杆重心到其转轴距离
     l1=0.05;                          %机体质心距离转轴距离

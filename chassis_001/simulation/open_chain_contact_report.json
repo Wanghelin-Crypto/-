@@ -1,0 +1,44 @@
+{
+  "model": "E:\\ROBOMASTER\\\u8f6e\u817f\u6b65\u5175\u4ee3\u7801\\chassis_001\\simulation\\open_chain_model\\my_robot_open_chain.xml",
+  "duration_s": 1.5,
+  "timestep_s": 0.001,
+  "nq": 13,
+  "nv": 12,
+  "nu": 6,
+  "total_mass_kg": 22.469670830308623,
+  "final_time_s": 1.4999999999999456,
+  "final_base_position_m": [
+    0.0036591434325156757,
+    0.007343343054748555,
+    0.20467983383870236
+  ],
+  "final_base_velocity_6d": [
+    0.005947368116225663,
+    0.0035526788108923534,
+    -0.004904534643021758,
+    -0.020368125623007962,
+    0.029233125368364376,
+    0.0030483177783168325
+  ],
+  "minimum_base_height_m": 0.20467983383870236,
+  "max_base_speed_6d": 1.7204762451123476,
+  "wheel_contact_pair_count_final": 2,
+  "wheel_contact_pairs_final": [
+    [
+      "ground",
+      "l_wheel_Link_collision_0"
+    ],
+    [
+      "ground",
+      "r_wheel_Link_collision_0"
+    ]
+  ],
+  "wheel_contact_steps_accumulated": 3224,
+  "max_abs_hip_torque_nm": [
+    0.6711264032258835,
+    2.7094991671292235,
+    0.14223061883218835,
+    0.21540856713896997
+  ],
+  "finite_state": true
+}

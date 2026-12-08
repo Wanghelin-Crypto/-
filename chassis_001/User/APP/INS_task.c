@@ -20,6 +20,7 @@
 #include "mahony_filter.h"
 
 #include "FirstOrderKalman.h"
+#include "external_imu_uart.h"
 
 INS_t INS;
 
@@ -48,16 +49,46 @@ void INS_task(void)
 
 
 	First_Kalman_Init(&FKfilter_Pitch,0.0001,0.1,1,1);
-	First_Kalman_Init(&FKfilter_PitchGyro,0.0001,0.1,1,1);
+	/* Startup trace shows about 27 ms rate-feedback lag during reversal.
+	 * q/r=0.01 gives a ~10 ms pole at the nominal 1 kHz INS rate,
+	 * retaining noise filtering while making balance damping more timely. */
+	First_Kalman_Init(&FKfilter_PitchGyro,0.001,0.1,1,1);
 	First_Kalman_Init(&Centrifugal_Force,0.000005,0.1,1,1);
 
 
 	while(1)
 	{
+#if EXTERNAL_IMU_ENABLED
+		ExternalIMU_UART_Process();
+		if (!ExternalIMU_UART_IsHealthy())
+		{
+			INS.ins_flag = 0;
+			ins_time = 0.0f;
+			mahony.q1 = mahony.q2 = mahony.q3 = 0.0f;
+			INS_Init();
+			(void)DWT_GetDeltaT(&INS_DWT_Count);
+			osDelay(1);
+			continue;
+		}
+#endif
 		ins_dt = DWT_GetDeltaT(&INS_DWT_Count);
     
 		mahony.dt = ins_dt;
 
+#if EXTERNAL_IMU_ENABLED
+    INS.Accel[X] = ExternalIMU_Data.acc[X];
+    INS.Accel[Y] = ExternalIMU_Data.acc[Y];
+    INS.Accel[Z] = ExternalIMU_Data.acc[Z];
+    INS.Gyro[X] = ExternalIMU_Data.gyr[X];
+    INS.Gyro[Y] = ExternalIMU_Data.gyr[Y];
+    INS.Gyro[Z] = ExternalIMU_Data.gyr[Z];
+    Accel.x = INS.Accel[X];
+    Accel.y = INS.Accel[Y];
+    Accel.z = INS.Accel[Z];
+    Gyro.x = INS.Gyro[X];
+    Gyro.y = INS.Gyro[Y];
+    Gyro.z = INS.Gyro[Z];
+#else
     BMI088_Read(&BMI088);
 
     INS.Accel[X] = BMI088.Accel[X];
@@ -72,6 +103,7 @@ void INS_task(void)
   	Gyro.x=BMI088.Gyro[0];
 	Gyro.y=BMI088.Gyro[1];
 	Gyro.z=BMI088.Gyro[2];
+#endif
 
 	mahony_input(&mahony,Gyro,Accel);
 	mahony_update(&mahony);

@@ -1,0 +1,33 @@
+{
+  "verified": true,
+  "elf": "E:/ROBOMASTER/轮腿步兵代码/chassis_001/MDK-ARM/CtrlBoard-H7_IMU.elf",
+  "elfSha256": "d6a129c1e7ae5e2fbfc5cf5674c32b80041c6b9a8ebed9ff68be79c47bde638c",
+  "code": 0,
+  "detail": "",
+  "commands": [
+    "foreach _ep_target [target names] { $_ep_target configure -work-area-backup 1 }",
+    "proc _ep_flash_program {file} { local proc reset {args} { echo EP_FLASH_STAGE=reset_[lindex $args 0]; upcall reset {*}$args }; echo EP_FLASH_STAGE=init; program $file verify reset exit }; _ep_flash_program \"C:/Users/251185~1/AppData/Local/Temp/emberprobe-flash-WJWkPi/firmware.elf\""
+  ],
+  "lines": [
+    "Info : clock speed 1800 kHz",
+    "Info : SWD DPIDR 0x6ba02477",
+    "Info : [stm32h7x.cpu0] Cortex-M7 r1p2 processor detected",
+    "Info : [stm32h7x.cpu0] target has 8 breakpoints, 4 watchpoints",
+    "Info : gdb port disabled",
+    "Info : gdb port disabled",
+    "[stm32h7x.cpu0] halted due to debug-request, current mode: Thread",
+    "xPSR: 0x01000000 pc: 0xfffffffe msp: 0xfffffffc",
+    "** Programming Started **",
+    "Info : Device: STM32H72x/73x",
+    "Info : flash size probed value 1024k",
+    "Info : STM32H7 flash has a single bank",
+    "Info : Bank (0) size is 1024 kb, base address is 0x08000000",
+    "Info : Padding image section 0 at 0x0801a564 with 28 bytes (bank write end alignment)",
+    "Warn : Adding extra erase range, 0x0801a580 .. 0x0801ffff",
+    "** Programming Finished **",
+    "** Verify Started **",
+    "** Verified OK **",
+    "** Resetting Target **",
+    "shutdown command invoked"
+  ]
+}

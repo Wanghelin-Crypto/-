@@ -1,0 +1,108 @@
+{
+  "verified": false,
+  "elf": "E:/ROBOMASTER/轮腿步兵代码/chassis_001/MDK-ARM/CtrlBoard-H7_IMU.elf",
+  "elfSha256": "d6a129c1e7ae5e2fbfc5cf5674c32b80041c6b9a8ebed9ff68be79c47bde638c",
+  "code": 1,
+  "detail": "调试器已启动，但无法与目标 MCU 建立 SWD/JTAG 连接。",
+  "diagnostic": {
+    "code": "TARGET_NOT_CONNECTED",
+    "category": "target_connection",
+    "stage": "program",
+    "message": "调试器已启动，但无法与目标 MCU 建立 SWD/JTAG 连接。",
+    "likelyCause": "调试器已启动，但无法与目标 MCU 建立 SWD/JTAG 连接。",
+    "retryable": true,
+    "suggestedActions": [
+      "检查 MCU 供电以及 SWDIO/SWCLK/GND/NRST 接线。",
+      "确认所选 MCU target 配置与实际芯片一致。",
+      "可尝试降低 adapter speed 后重试。",
+      "STM32H7 若持续无法读取 DP IDR，可在确认 NRST 接线后手动复位或重新上电再试。"
+    ],
+    "details": {
+      "probe": "cmsis-dap.cfg",
+      "target": "stm32h7x.cfg",
+      "transport": "auto",
+      "rtos": "",
+      "probeSerial": "3D836041B355",
+      "adapterSpeedKhz": 0,
+      "inventory": {
+        "available": true,
+        "platform": "win32",
+        "devices": [
+          {
+            "family": "cmsis-dap",
+            "name": "WCH CMSIS-DAP",
+            "serial": "3D836041B355",
+            "vid": "1a86",
+            "pid": "8012",
+            "interfaces": [
+              {
+                "instanceId": "USB\\VID_1A86&PID_8012\\3D836041B355",
+                "name": "USB Composite Device",
+                "reportedName": "WCH-Link",
+                "interfaceNumber": "",
+                "service": "usbccgp",
+                "driverProvider": "Microsoft",
+                "driverInf": "usb.inf"
+              },
+              {
+                "instanceId": "USB\\VID_1A86&PID_8012&MI_00\\8&17533f38&0&0000",
+                "name": "WCH CMSIS-DAP",
+                "interfaceNumber": "00",
+                "service": "WinUSB",
+                "driverProvider": "wch.cn",
+                "driverInf": "oem86.inf"
+              },
+              {
+                "instanceId": "USB\\VID_1A86&PID_8012&MI_01\\8&17533f38&0&0001",
+                "name": "USB 串行设备 (COM39)",
+                "interfaceNumber": "01",
+                "service": "usbser",
+                "driverProvider": "Microsoft",
+                "driverInf": "usbser.inf"
+              }
+            ],
+            "id": "USB\\VID_1A86&PID_8012\\3D836041B355"
+          }
+        ],
+        "notes": []
+      },
+      "exitCode": 1,
+      "openocdTail": [
+        "Error: error during the lock of flash",
+        "Error: error writing to flash at address 0x08000000 at offset 0x00000000",
+        "Error: Error connecting DP: cannot read IDR",
+        "Polling target stm32h7x.cpu0 failed, trying to reexamine",
+        "Error: Error connecting DP: cannot read IDR",
+        "Examination failed, GDB will be halted. Polling again in 100ms",
+        "** Programming Failed **",
+        "shutdown command invoked"
+      ]
+    }
+  },
+  "commands": [
+    "foreach _ep_target [target names] { $_ep_target configure -work-area-backup 1 }",
+    "proc _ep_flash_program {file} { local proc reset {args} { echo EP_FLASH_STAGE=reset_[lindex $args 0]; upcall reset {*}$args }; echo EP_FLASH_STAGE=init; program $file verify reset exit }; _ep_flash_program \"C:/Users/251185~1/AppData/Local/Temp/emberprobe-flash-fOLram/firmware.elf\""
+  ],
+  "lines": [
+    "Error: Error connecting DP: cannot read IDR",
+    "Error: Failed to read memory and, additionally, failed to find out where",
+    "Warn : no working area available, can't do block memory writes",
+    "Warn : couldn't use block writes, falling back to single memory accesses",
+    "Error: Error connecting DP: cannot read IDR",
+    "Error: Error connecting DP: cannot read IDR",
+    "Error: Failed to write memory and, additionally, failed to find out where",
+    "Error: error while writing to address 0x5200200c",
+    "Error: Error connecting DP: cannot read IDR",
+    "Error: Error connecting DP: cannot read IDR",
+    "Error: Failed to write memory and, additionally, failed to find out where",
+    "Error: error while writing to address 0x5200200c",
+    "Error: error during the lock of flash",
+    "Error: error writing to flash at address 0x08000000 at offset 0x00000000",
+    "Error: Error connecting DP: cannot read IDR",
+    "Polling target stm32h7x.cpu0 failed, trying to reexamine",
+    "Error: Error connecting DP: cannot read IDR",
+    "Examination failed, GDB will be halted. Polling again in 100ms",
+    "** Programming Failed **",
+    "shutdown command invoked"
+  ]
+}

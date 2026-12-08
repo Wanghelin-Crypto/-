@@ -1,0 +1,139 @@
+{
+  "physical_pose": "Operator reports level body, both wheel axles directly below their hip axes, approximately equal leg lengths.",
+  "limitations": "Running reads are not atomic. Actual mechanical angles, gear ratio and motor protocol ranges are not independently measured. A firmware decode match only verifies software consistency.",
+  "calibration_policy": "No offsets or signs are applied from these samples. Confirm physical geometry and motor configuration before selecting a firmware correction.",
+  "aligned": {
+    "path": "diagnostics\\standing_20261014\\static_aligned_pose.json",
+    "source": "temporary-probe",
+    "timestamp": 1791916463386,
+    "elf_sha256": "d6a129c1e7ae5e2fbfc5cf5674c32b80041c6b9a8ebed9ff68be79c47bde638c",
+    "disabled": true,
+    "pitch_deg": -0.29390648176066014,
+    "roll_deg": 0.5375449590249949,
+    "motor_position_rad": [
+      -3.296139717102051,
+      9.777408599853516,
+      -10.219539642333984,
+      2.8540096282958984
+    ],
+    "sides": {
+      "right": {
+        "length_m": 0.13786327459658868,
+        "geometric_phi0_rad": 0.7606377164509635,
+        "controller_phi0_rad": 0.8806377164509634,
+        "x_m": 0.0998676772969361,
+        "y_m": 0.0950406729448474,
+        "theta_rad": 0.6850289745442569,
+        "theta_deg": 39.24926908556063,
+        "observed_theta_deg": 39.25029336740899,
+        "observed_length_m": 0.13786357641220093,
+        "theta_reconstruction_error_rad": -1.7877090722318023e-05,
+        "length_reconstruction_error_m": -3.018156122525095e-07,
+        "phi1_reconstruction_error_rad": 9.544292954011269e-05,
+        "phi4_reconstruction_error_rad": 7.549789948768648e-08
+      },
+      "left": {
+        "length_m": 0.13786325280544368,
+        "geometric_phi0_rad": 0.6501050750401359,
+        "controller_phi0_rad": 0.6501050750401359,
+        "x_m": 0.1097419346455385,
+        "y_m": 0.0834444980472172,
+        "theta_rad": 0.9155616159550845,
+        "theta_deg": 52.45781647840387,
+        "observed_theta_deg": 52.4562011653456,
+        "observed_length_m": 0.137872114777565,
+        "theta_reconstruction_error_rad": 2.8192531317361436e-05,
+        "length_reconstruction_error_m": -8.861972121326778e-06,
+        "phi1_reconstruction_error_rad": 9.544292954011269e-05,
+        "phi4_reconstruction_error_rad": 7.549789948768648e-08
+      }
+    },
+    "calculated_theta_difference_deg": -13.205907797936604,
+    "calculated_length_difference_mm": -0.008538365364074707,
+    "leg_coordination_request_nm": -23.057985305786133,
+    "motor_decode_error_rad": [
+      0.0003817251893316609,
+      4.1822842433703045e-07,
+      4.6479526361054013e-07,
+      -3.202925409340196e-07
+    ]
+  },
+  "right_forward": {
+    "path": "diagnostics\\standing_20261014\\static_right_forward_pose.json",
+    "source": "temporary-probe",
+    "timestamp": 1791916660205,
+    "elf_sha256": "d6a129c1e7ae5e2fbfc5cf5674c32b80041c6b9a8ebed9ff68be79c47bde638c",
+    "disabled": true,
+    "pitch_deg": -0.4673804000330109,
+    "roll_deg": -8.504381233704182,
+    "motor_position_rad": [
+      -0.037957191467285156,
+      8.289653778076172,
+      -10.153924942016602,
+      3.174067497253418
+    ],
+    "sides": {
+      "right": {
+        "length_m": 0.28195873553837786,
+        "geometric_phi0_rad": 0.5393342534687857,
+        "controller_phi0_rad": 0.6593342534687857,
+        "x_m": 0.24193491169204914,
+        "y_m": 0.14480409887486365,
+        "theta_rad": 0.9033047464862466,
+        "theta_deg": 51.75554958779671,
+        "observed_theta_deg": 51.75965505869311,
+        "observed_length_m": 0.28194501996040344,
+        "theta_reconstruction_error_rad": -7.165398448705229e-05,
+        "length_reconstruction_error_m": 1.3715577974415805e-05,
+        "phi1_reconstruction_error_rad": 7.549789948768648e-08,
+        "phi4_reconstruction_error_rad": 7.549789948768648e-08
+      },
+      "left": {
+        "length_m": 0.13218823161724713,
+        "geometric_phi0_rad": 0.6983141461994984,
+        "controller_phi0_rad": 0.6983141461994984,
+        "x_m": 0.10124655639530566,
+        "y_m": 0.08498743081295705,
+        "theta_rad": 0.8643248537555339,
+        "theta_deg": 49.5221662484542,
+        "observed_theta_deg": 49.526449577476576,
+        "observed_length_m": 0.13218197226524353,
+        "theta_reconstruction_error_rad": -7.475819438673703e-05,
+        "length_reconstruction_error_m": 6.259352003601393e-06,
+        "phi1_reconstruction_error_rad": 7.549789948768648e-08,
+        "phi4_reconstruction_error_rad": 9.544292954011269e-05
+      }
+    },
+    "calculated_theta_difference_deg": 2.2332054812165367,
+    "calculated_length_difference_mm": 149.7630476951599,
+    "leg_coordination_request_nm": 3.8794517517089844,
+    "motor_decode_error_rad": [
+      3.744992529419733e-07,
+      6.050778686983449e-07,
+      -4.413663230451448e-07,
+      -2.049668541559413e-07
+    ]
+  },
+  "change": {
+    "physical_action": "Requested/operator-reported right wheel forward movement with body level and left leg held; measured pose drift is reported separately.",
+    "pitch_delta_deg": -0.17347391827235076,
+    "roll_delta_deg": -9.041926192729177,
+    "motor_position_delta_rad": [
+      3.2581825256347656,
+      -1.4877548217773438,
+      0.06561470031738281,
+      0.32005786895751953
+    ],
+    "sides": {
+      "right": {
+        "theta_delta_deg": 12.50936169128412,
+        "length_delta_mm": 144.08144354820251
+      },
+      "left": {
+        "theta_delta_deg": -2.9297515878690206,
+        "length_delta_mm": -5.690142512321472
+      }
+    },
+    "suitable_for_isolated_direction_calibration": false
+  }
+}

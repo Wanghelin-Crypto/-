@@ -1,0 +1,13 @@
+{
+  "rows": 103,
+  "span_s": 26.85199999809265,
+  "median_interval_s": 0.26600003242492676,
+  "max_gap_s": 0.315000057220459,
+  "start_flag_values": [
+    "0"
+  ],
+  "wheel_torque_max_abs": [
+    0.0,
+    0.0
+  ]
+}

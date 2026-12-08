@@ -21,8 +21,12 @@ volatile uint8_t control_imu_seen;
 static ControlShooterOutput shooter;
 static volatile uint16_t rx_head,rx_tail;
 static volatile uint8_t rx_ring[1024],rx_error;
-static uint32_t last_current,last_mode,last_motion,last_telemetry;
-static uint8_t last_running_mode, last_ready;
+static uint32_t last_current;
+static uint8_t last_ready;
+#if CONTROL_SEND_CHASSIS_COMMANDS
+static uint32_t last_mode,last_motion,last_telemetry;
+static uint8_t last_running_mode;
+#endif
 extern Gimbal_s gimbal_direct;
 
 /* The feeder angle/pocket calibration is not filled in yet. Keep a safe
@@ -316,16 +320,20 @@ static void service(uint8_t bus) {
     ControlTxDone(&control_tx,(unsigned)n,status==HAL_OK);
 }
 void ControlPortSend(void) {
-    uint32_t now=HAL_GetTick();uint8_t out[3][8],curr[8];
+    uint32_t now=HAL_GetTick();uint8_t curr[8];
     ControlCommand *c=&control_selector.command;
     uint8_t ready=c->enabled && control_gimbal_ready;
+#if CONTROL_SEND_CHASSIS_COMMANDS
+    uint8_t out[3][8];
     uint8_t mode=ready?c->chassis_mode:0;
+#endif
     uint8_t shoot_ok=ready && (uint32_t)(now-shooter.updated_ms)<10U;
     float feeder_current=shoot_ok?shooter.feeder_current:0.0f;
 #if CONTROL_FEEDER_POCKETS == 0
     feeder_current=ContinuousFeederCurrent(now,c,ready,shoot_ok);
 #endif
     control_feeder_command=(int32_t)feeder_current;
+#if CONTROL_SEND_CHASSIS_COMMANDS
     ControlPackChassis(out,mode,ready,shoot_ok && shooter.friction,c->x,c->y,
         CONTROL_YAW_RELATIVE_SIGN*(gimbal_direct.yaw.fdb.pos-CONTROL_YAW_ZERO_RAD),
         shooter.left_speed,shooter.right_speed,gimbal_pitch_rc.angle_rad);
@@ -347,6 +355,7 @@ void ControlPortSend(void) {
     if((uint32_t)(now-last_mode)>=10U){ControlTxOffer(&control_tx,2,out[0],now);last_mode=now;}
     if((uint32_t)(now-last_motion)>=5U){ControlTxOffer(&control_tx,3,out[1],now);last_motion=now;}
     if((uint32_t)(now-last_telemetry)>=20U){ControlTxOffer(&control_tx,4,out[2],now);last_telemetry=now;}
+#endif
     if((uint32_t)(now-last_current)>=2U || ready!=last_ready) {
         ControlPackCurrents(curr,0,0,feeder_current,1);ControlTxOffer(&control_tx,0,curr,now);
         ControlPackCurrents(curr,shoot_ok?shooter.right_current:0,shoot_ok?shooter.left_current:0,0,2);
